@@ -1,0 +1,27 @@
+# Private profile, criteria and application data; keep outside Git by default.
+profile/
+data/*
+!data/.gitkeep
+*.pdf
+*.docx
+*.db
+*.sqlite*
+*.log
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Tooling caches (added by Claude Code, milestone 2)
+.ruff_cache/
+
+# Supabase data backups (personal data; never commit)
+backups/

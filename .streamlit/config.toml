@@ -1,0 +1,7 @@
+# Local-only defaults. Not a secrets file (secrets.toml stays gitignored).
+[server]
+address = "127.0.0.1"
+headless = true
+
+[browser]
+gatherUsageStats = false

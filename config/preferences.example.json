@@ -1,0 +1,37 @@
+{
+  "_comment": "Non-private example configuration used by the local MVP and tests. Mirrors the shape of profile/search_preferences.json. Point CI_PREFERENCES_PATH at your private file to use it locally; it is never committed. All values here are illustrative examples, not the owner's real preferences.",
+  "version": "example-1.0",
+  "allowed_required_languages": [
+    "en",
+    "pt",
+    "es"
+  ],
+  "minimum_match_exclusive": 90,
+  "salary": {
+    "currency": "USD",
+    "target_monthly": 3500
+  },
+  "seniority_priority": [
+    "Executive",
+    "VP",
+    "Director",
+    "Head",
+    "Senior Manager",
+    "Manager",
+    "Lead",
+    "Senior Strategist",
+    "Senior Specialist",
+    "Senior Analyst"
+  ],
+  "weights": {
+    "experience": 25,
+    "hard_skills": 25,
+    "responsibilities": 20,
+    "seniority": 15,
+    "tools": 10,
+    "education": 5
+  },
+  "automation": {
+    "max_jobs_per_run": 50
+  }
+}

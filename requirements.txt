@@ -1,0 +1,8 @@
+# Runtime dependencies (direct, pinned). Full resolved set: requirements.lock.txt
+# Verified with Python 3.12.10 on Windows 11, 2026-12-10.
+streamlit==1.68.0
+pandas==3.1.2
+jsonschema[format-nongpl]==4.26.0
+# Supabase Auth + Data API client (career_intel/supabase_client.py); chosen over the
+# official SDK so sb_ keys go only on the apikey header, as Supabase's key guide requires.
+httpx==0.28.1
