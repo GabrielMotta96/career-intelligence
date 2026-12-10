@@ -111,3 +111,14 @@ Both new SQL files and the Python code were run together against a throwaway loc
 - **Both SQL tests pass:** `ingest_test.sql` (16 checks) and `access_test.sql` (24 checks), with nothing left behind.
 - **The tests catch real faults:** three deliberately broken versions of the functions were each caught. One overwrote manual stages, one let the dashboard call the import, and one moved dates backwards.
 - **Correction (same day):** the local copy of Supabase had wrongly given `service_role` automatic access to new tables, which the real project does not. It now gives none, the real project's `permission denied` error was reproduced locally, and migration `20261210190000_service_role_grants.sql` fixes it. All checks pass again, and without the fix the test stops at `FAIL I0`.
+
+# Milestone 4 — proposed, NOT applied (added 2026-12-10)
+
+## 10. Serialise imports (only after the owner approves)
+Migration `20261211090000_ingest_serialization.sql` makes overlapping imports safe: one at a time per owner, and an import computed from data that changed in the meantime is refused and recomputed. Apply it before any unattended (scheduled) import.
+1. Take a backup and verify it: `scripts/backup_supabase.py`, then `--verify` (see `docs/BACKUP_AND_RECOVERY.md`).
+2. SQL Editor → paste the whole migration → **Run**. Expected: "Success. No rows returned".
+3. Run `supabase/tests/ingest_serialization_test.sql`. Expected: `ERROR: ALL 6 SERIALIZATION TESTS PASSED - this error is expected...`
+4. Run `supabase/tests/ingest_test.sql` and `access_test.sql` again. Expected: 16 and 24 passed.
+
+The importer already works both before and after this migration. **To undo it**, run `supabase/rollback/20261211090000_ingest_serialization.down.sql`.

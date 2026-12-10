@@ -374,16 +374,3 @@ def test_signed_in_load_failure_shows_error_not_crash(supabase_mode, monkeypatch
 
 
 # ---------------------------------------------------------------- backup
-def test_backup_reads_every_table_and_writes_one_file(tmp_path):
-    import importlib.util
-
-    spec = importlib.util.spec_from_file_location("backup_supabase",
-                                                  ROOT / "scripts" / "backup_supabase.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    client = FakeClient({"jobs": [{"id": "j1"}]})
-    path, counts = mod.backup(client, OWNER, "testref", tmp_path)
-    doc = json.loads(path.read_text(encoding="utf-8"))
-    assert set(doc["tables"]) == set(TABLES) and counts["jobs"] == 1
-    assert client.calls == []  # read-only: no update or rpc
-    assert list(tmp_path.iterdir()) == [path]  # no temp file left behind

@@ -94,3 +94,11 @@ Each milestone requires a working demo, tests, updated README, limitations and e
   - Independent review: no critical issues. 9 findings fixed with regression tests: last_seen going backwards, float counts, the example-config fallback, the dashboard loading the secret key, re-posted jobs staying archived, paging, sign-out on network errors, Markdown in run errors, and empty source type.
   - Re-run after the fixes: 75/76, where the only failure was a check that assumed an empty test account, plus 8/8 on cross-user isolation. 178 tests pass.
   - Open: backup consistency/restore, Cowork remote endpoint (Edge Function MCP; Python-vs-TypeScript engine decision), PC-off test.
+- **2026-12-10, milestone 4 preparation (local only; candidate approved commit and push of the validated work):**
+  - Pushed the validated improvements to public `main` (privacy scan of all files and history: clean).
+  - **Backups:** consistent (watermark re-read), complete (all columns, exact decimals), verified (SHA-256 per table and file, references); restore SQL generator that never overwrites. 23 local checks; a dev backup restored identically.
+  - **Concurrency:** a duplicate job and a lost update were reproduced locally. Proposed migration `20261211090000_ingest_serialization.sql` (per-owner lock + stale-state refusal) is written, tested and reversible, and **not applied**. The importer sends `base_runs` and retries; state loading is consistent.
+  - **Conformance fixture** for any second engine, with a drift test.
+  - **Redacted remote profile:** drafted privately; new open profile items 15–22.
+  - **Plan:** `docs/COWORK_INTEGRATION_PLAN.md`. Recommendation: option B (Edge Function MCP, TypeScript), behind the conformance gate.
+  - Open owner decisions listed there.

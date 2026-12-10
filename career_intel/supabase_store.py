@@ -19,6 +19,7 @@ from collections.abc import Callable
 from .config import Config
 from .ingest import IngestResult, ingest_batch
 from .repository import STAGES, Repository
+from .supabase_client import SupabaseError
 
 Select = Callable[[str, str, dict, str], list[dict]]
 
@@ -53,8 +54,30 @@ _COLUMNS = {
 
 
 # ---------------------------------------------------------------- database -> state
+LOAD_ATTEMPTS = 3
+
+
 def load_state(select: Select, owner_id: str) -> dict:
-    """Read every row of ``owner_id`` into the local Repository's state shape."""
+    """Read every row of ``owner_id`` into the local Repository's state shape, consistently.
+
+    The Data API reads one table per request, so an import committing in the middle could
+    leave rows pointing at runs or jobs that were not read yet. Every import adds exactly one
+    run row, so the run count is read before and after: if it changed, everything is read
+    again."""
+    own = {"owner_id": f"eq.{owner_id}"}
+    for _ in range(LOAD_ATTEMPTS):
+        runs_before = len(select("automation_runs", "id", own, "id.asc"))
+        try:
+            state = _load_state_once(select, owner_id)
+        except KeyError:  # a reference to a row committed after its table was read
+            continue
+        if len(state["runs"]) == runs_before == len(select("automation_runs", "id", own, "id.asc")):
+            return state
+    raise SupabaseError("the data kept changing while it was being read (an import is running); "
+                        "try again in a moment")
+
+
+def _load_state_once(select: Select, owner_id: str) -> dict:
     own = {"owner_id": f"eq.{owner_id}"}
     t = {name: select(name, cols, own, order) for name, (cols, order) in _COLUMNS.items()}
 
@@ -224,21 +247,37 @@ def build_payload(before: dict, after: dict) -> dict | None:
     return payload
 
 
+STALE_STATE = "40001"  # ingest_apply: another import committed after this one read the data
+INGEST_ATTEMPTS = 3
+
+
 def ingest_to_supabase(raw, client, owner_id: str, config: Config, *,
                        save: bool = True) -> tuple[IngestResult, dict | None]:
     """Run the normal engine against the owner's data, then save the result atomically.
 
     ``client`` needs ``select`` and ``rpc`` (the secret-key RestClient, or a test fake).
     With ``save=False`` nothing is written (dry run); the payload is returned instead.
+    The payload says which state it was computed from (``base_runs``). With migration
+    20261211090000 the database refuses it if another import committed in between, and the
+    batch is simply recomputed from fresh data (up to INGEST_ATTEMPTS times).
     Raises SupabaseError if saving fails; in that case nothing from the batch was saved."""
-    repo = Repository(None)
-    repo.state = load_state(client.select, owner_id)
-    before = copy.deepcopy(repo.state)
-    result = ingest_batch(raw, repo, config)
-    payload = build_payload(before, repo.state)
-    if payload is None or not save:
-        return result, payload
-    return result, client.rpc("ingest_apply", {"p_owner": owner_id, "p_payload": payload})
+    for attempt in range(1, INGEST_ATTEMPTS + 1):
+        repo = Repository(None)
+        repo.state = load_state(client.select, owner_id)
+        before = copy.deepcopy(repo.state)
+        result = ingest_batch(raw, repo, config)
+        payload = build_payload(before, repo.state)
+        if payload is None:
+            return result, None
+        payload["base_runs"] = len(before["runs"])
+        if not save:
+            return result, payload
+        try:
+            return result, client.rpc("ingest_apply", {"p_owner": owner_id, "p_payload": payload})
+        except SupabaseError as exc:
+            if STALE_STATE not in str(exc) or attempt == INGEST_ATTEMPTS:
+                raise
+    raise AssertionError("unreachable")  # pragma: no cover
 
 
 # ---------------------------------------------------------------- dashboard repository

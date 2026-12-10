@@ -256,7 +256,7 @@ The **PC-off integration test stays mandatory** before enabling the schedule. Wi
 - **Lesson from the first real run:** the local test environment had assumed Supabase's automatic grants to `service_role`, which the dev project does not have, so the ingest test failed there with `permission denied`. A permission query on the real project then showed that new tables give the API roles only TRUNCATE, REFERENCES and TRIGGER, and those are revoked from `service_role` by migration 4. The local stub now reproduces exactly these defaults, and every privilege is explicit in the migrations.
 
 ### Backups and publication (2026-12-10)
-- **Backups:** `scripts/backup_supabase.py` copies all of the owner's Supabase rows into a dated JSON file in the git-ignored `backups/` folder. It is read-only, and the free plan has no Supabase-side backups. **Limitation:** restore is not automated yet. Until it is, restoring means re-importing the batches; a restore script is required before real data is stored.
+- **Backups:** `scripts/backup_supabase.py` copies all of the owner's Supabase rows into a dated JSON file in the git-ignored `backups/` folder. It is read-only, and the free plan has no Supabase-side backups. *Update (later on 2026-12-10): backups are now consistent, verified and restorable. See "Milestone 4 preparation" below and `docs/BACKUP_AND_RECOVERY.md`.*
 - **Published as a public portfolio repository with a fresh single-commit history.**
   - The example salary target was changed to an illustrative value (3,500), and the spec now refers to a private target. The samples and their outcomes are unchanged.
   - The earlier private history is kept only locally, on the `private-history` branch, which is never pushed.
@@ -286,9 +286,27 @@ The dashboard was checked against the real Supabase dev project, not assumed. Te
 - A source first seen in a source check kept an empty type.
 
 **Remaining limitations found by the review:**
-- The backup reads tables one by one (not one snapshot), and the backup is not yet a complete restore file. A restore script is still required before real data.
+- ~~The backup reads tables one by one, and it is not a complete restore file.~~ Resolved; see "Milestone 4 preparation" below.
 - The >90 threshold is also enforced by a check constraint on `evaluations` (a `qualified` evaluation needs a score above 90). This is why preferences may not lower it.
 - The database accepts any well-formed `last_seen_at`; protection against moving it backwards is in the Python engine only.
 - Test users and their fictional rows remain in the dev project until the planned pre-real-data reset; the evaluation tables are append-only, so they cannot be deleted row by row.
 
 **Cowork integration, recommended approach** (Anthropic and Supabase docs checked 2026-12-10). A remote MCP server on a Supabase Edge Function exposes only `ingest_batch`, `lookup_job` and `get_config`. It authenticates with a per-connector token (custom connector, static header) or Supabase's OAuth server, and it calls the existing `ingest_apply` with the service key, kept as a function secret. Cowork never gets SQL or admin access. Open design decision: the scoring engine is Python, and Edge Functions run TypeScript. The options are an inbox table processed by the Python importer (simplest, but it still needs this PC for processing), a TypeScript port of the engine, or a hosted Python service.
+
+
+## Milestone 4 preparation: backups, safe concurrent imports, Cowork plan (2026-12-10)
+Everything below was built and tested **locally**. Nothing was deployed, no migration was applied to the live database, and no connector or schedule was created. **The Cowork automation is not operational yet.**
+
+- **Backup and restore** (`docs/BACKUP_AND_RECOVERY.md`):
+  - Backups now contain every column of every table, with exact decimals and SHA-256 integrity data, plus the private preferences.
+  - Each backup is consistent: it re-reads if data changes mid-backup, and never writes a torn backup.
+  - `--verify` checks any backup later.
+  - `scripts/restore_supabase.py` generates a one-transaction SQL restore. It refuses to overwrite existing data and re-counts every table before committing.
+  - Tested on isolated local PostgreSQL servers (23 checks). A real dev-project backup restored to an identical copy, confirmed by per-table SHA-256.
+- **Concurrent imports:** two overlapping imports could create a duplicate job or overwrite newer job details with older ones.
+  - This was reproduced locally and fixed by the proposed migration `20261211090000_ingest_serialization.sql`: imports for one owner run one at a time, and stale imports are refused and recomputed.
+  - The importer and the dashboard now also read consistently while an import is running.
+  - Tested locally (8 checks, plus the SQL suites). It is **not applied** to the live project yet; a rollback script is included.
+- **One set of business rules:** `conformance/cases.v1.json` holds cases with expected results (decisions, exact scores, gates, pay, dedup, ranking, ingestion). Any future engine must match it 100%, and a test fails if the Python rules change without the fixture.
+- **Plan for the remote connector:** `docs/COWORK_INTEGRATION_PLAN.md` covers option B vs C, the 3-tool MCP connector, authentication, migrations, security controls, costs, deployment, rollback and the computer-off acceptance test.
+- Tests: 200 offline tests, `ruff` clean, `pip check` clean.

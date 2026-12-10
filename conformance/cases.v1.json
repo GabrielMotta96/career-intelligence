@@ -1,0 +1,4224 @@
+{
+ "format": "career-intelligence-conformance-1",
+ "about": "Reference results of the Python engine. Every engine must match 'expected' exactly (decimals compared as strings); 'advisory' texts may differ.",
+ "config": "config/preferences.example.json",
+ "config_version": "example-1.0",
+ "evaluation": [
+  {
+   "name": "all strong -> qualified",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 1",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-1/1001",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1001"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "qualified",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "All gates pass, score 95.00 > 90, disclosed pay meets target"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "exactly 90 -> rejected (strict >90)",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 2",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-2/1002",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1002"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 90,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 90,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 90,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 90,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 90,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 90,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "rejected",
+    "total": "90",
+    "total_display": "90.00",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "Score 90.00 is not strictly above 90"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "90.01 -> qualified",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 3",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-3/1003",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1003"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 90,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 90,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 90,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 90,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 90,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 90.2,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "qualified",
+    "total": "90.01",
+    "total_display": "90.01",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "All gates pass, score 90.01 > 90, disclosed pay meets target"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "90.004 -> qualified, displayed truncated",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 4",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-4/1004",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1004"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 90,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 90,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 90,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 90,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 90,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 90.08,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "qualified",
+    "total": "90.004",
+    "total_display": "90.004",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "All gates pass, score 90.004 > 90, disclosed pay meets target"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "not applicable dimension renormalised",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 5",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-5/1005",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1005"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 88,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": null,
+      "evidence": [],
+      "explanation": "Not applicable to role.",
+      "not_applicable": true
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "qualified",
+    "total": "93.15789473684210526315789474",
+    "total_display": "93.15",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": [
+     "education"
+    ]
+   },
+   "advisory": {
+    "reasons": [
+     "All gates pass, score 93.15 > 90, disclosed pay meets target"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "missing score is not 'not applicable'",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 6",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-6/1006",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1006"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": null,
+      "evidence": [],
+      "explanation": "No evidence."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "rejected",
+    "total": "85.5",
+    "total_display": "85.50",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [
+     "tools"
+    ],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "Score 85.50 is not strictly above 90"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "German required -> language gate fails",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 7",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-7/1007",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1007"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en",
+     "de"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "rejected",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "fail",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "language gate set to fail: requires de",
+     "Failed gate(s): language"
+    ],
+    "server_overrides": [
+     "language gate set to fail: requires de"
+    ]
+   }
+  },
+  {
+   "name": "language label 'English and German'",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 8",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-8/1008",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1008"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "English and German"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "rejected",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "fail",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "language gate set to fail: requires de",
+     "Failed gate(s): language"
+    ],
+    "server_overrides": [
+     "language gate set to fail: requires de"
+    ]
+   }
+  },
+  {
+   "name": "geography unknown -> review",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 9",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-9/1009",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1009"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "unknown",
+      "evidence": null,
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "review",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "unknown",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "Unresolved gate(s): geography"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "authorization fails -> rejected",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 10",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-10/1010",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1010"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "fail",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "rejected",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "fail",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "Failed gate(s): authorization"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "mandatory qualification unknown -> review",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 11",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-11/1011",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1011"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "unknown",
+      "evidence": null,
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "review",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "unknown"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "Unresolved gate(s): mandatory_qualifications"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "pay unknown -> review",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 12",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-12/1012",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1012"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "unknown",
+     "currency": null,
+     "period": null,
+     "minimum": null,
+     "maximum": null,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "unknown",
+     "target_assessment": "unknown",
+     "confidence": "unknown",
+     "source_url": null,
+     "evidence": null,
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "review",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "unknown",
+    "pay_monthly_usd_min": null,
+    "pay_monthly_usd_max": null,
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "Compensation not disclosed"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "estimate medium confidence -> qualified",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 13",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-13/1013",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1013"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "estimated",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "medium",
+     "source_url": "https://salaries.example.org/benchmark",
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "qualified",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "All gates pass, score 95.00 > 90, estimated pay meets target"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "estimate low confidence -> review",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 14",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-14/1014",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1014"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "estimated",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "low",
+     "source_url": "https://salaries.example.org/benchmark",
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "review",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "low_confidence_estimate",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "Estimate has low/unknown confidence"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "disclosed below target -> rejected",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 15",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-15/1015",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1015"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 2000,
+     "maximum": 2500,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "rejected",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "below",
+    "pay_monthly_usd_min": "2000",
+    "pay_monthly_usd_max": "2500",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "Disclosed pay below target"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "annual pay normalised",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 16",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-16/1016",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1016"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "year",
+     "minimum": 60000,
+     "maximum": 72000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "qualified",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "5000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "All gates pass, score 95.00 > 90, disclosed pay meets target"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "hourly with weekly hours",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 17",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-17/1017",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1017"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "hour",
+     "minimum": 50,
+     "maximum": 60,
+     "weekly_hours": 20,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "qualified",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4333.333333333333333333333333",
+    "pay_monthly_usd_max": "5200",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "All gates pass, score 95.00 > 90, disclosed pay meets target"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "hourly without hours -> unknown",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 18",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-18/1018",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1018"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "hour",
+     "minimum": 50,
+     "maximum": 60,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "review",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "unknown",
+    "pay_monthly_usd_min": null,
+    "pay_monthly_usd_max": null,
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "Compensation could not be normalised to monthly USD"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "EUR with FX provenance",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 19",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-19/1019",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1019"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "EUR",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": "ECB reference rate",
+     "recommended_monthly_usd": null,
+     "fx_rate": 1.08,
+     "fx_rate_date": "2026-12-08"
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "qualified",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4320.00",
+    "pay_monthly_usd_max": "6480.00",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "All gates pass, score 95.00 > 90, disclosed pay meets target"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "EUR without FX provenance -> not converted",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 20",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-20/1020",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1020"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "EUR",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "review",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "unknown",
+    "pay_monthly_usd_min": null,
+    "pay_monthly_usd_max": null,
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "Compensation could not be normalised to monthly USD"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "expired -> archived",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 21",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-21/1021",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1021"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "expired",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "archived",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "Listing expired"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "Brazil domestic-only employer",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 22",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-22/1022",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1022"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "brazil",
+    "remote_scope": {
+     "type": "countries",
+     "countries": [
+      "BR"
+     ]
+    }
+   },
+   "expected": {
+    "decision": "qualified",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "All gates pass, score 95.00 > 90, disclosed pay meets target"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "US-only scope although agent passed geography",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 23",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-23/1023",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1023"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "us",
+    "remote_scope": {
+     "type": "countries",
+     "countries": [
+      "US"
+     ]
+    }
+   },
+   "expected": {
+    "decision": "rejected",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "fail",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "geography gate set to fail: Brazil not in listed countries",
+     "Failed gate(s): geography"
+    ],
+    "server_overrides": [
+     "geography gate set to fail: Brazil not in listed countries"
+    ]
+   }
+  },
+  {
+   "name": "employer region does not change the score (eu)",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 24",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-24/1024",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1024"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "eu",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "qualified",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "All gates pass, score 95.00 > 90, disclosed pay meets target"
+    ],
+    "server_overrides": []
+   }
+  },
+  {
+   "name": "employer region does not change the score (brazil)",
+   "job": {
+    "title": "Head of SEO",
+    "company": "Northwind Analytics 25",
+    "recruiter": null,
+    "original_url": "https://jobs.example.com/northwind-analytics-25/1025",
+    "ats_id": null,
+    "sources": [
+     {
+      "name": "Example Board",
+      "type": "board",
+      "url": "https://board.example.org/jobs/1025"
+     }
+    ],
+    "published_date": "2026-12-08",
+    "discovered_at": "2026-12-09T11:00:00Z",
+    "availability": "active",
+    "availability_evidence": "Apply button live.",
+    "location": "Remote — Americas",
+    "employment_type": "full-time",
+    "seniority": null,
+    "area": "SEO",
+    "description": "Fictional mock posting.",
+    "required_languages": [
+     "en"
+    ],
+    "gates": {
+     "geography": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "language": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "authorization": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "attendance": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     },
+     "mandatory_qualifications": {
+      "status": "pass",
+      "evidence": "Posting text confirms this.",
+      "source_url": null
+     }
+    },
+    "scores": {
+     "experience": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "hard_skills": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "responsibilities": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "seniority": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "tools": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     },
+     "education": {
+      "score": 95,
+      "evidence": [
+       "Mock evidence reference."
+      ],
+      "explanation": "Mock explanation."
+     }
+    },
+    "overall_score": null,
+    "gaps": [],
+    "salary": {
+     "kind": "disclosed",
+     "currency": "USD",
+     "period": "month",
+     "minimum": 4000,
+     "maximum": 6000,
+     "weekly_hours": null,
+     "monthly_usd_min": null,
+     "monthly_usd_max": null,
+     "compensation_basis": "base",
+     "target_assessment": "unknown",
+     "confidence": "high",
+     "source_url": null,
+     "evidence": "Range stated in posting.",
+     "fx_rate_source": null,
+     "recommended_monthly_usd": null
+    },
+    "decision": "review",
+    "rationale": "Mock rationale.",
+    "evaluated_at": "2026-12-09T11:05:00Z",
+    "employer_region": "brazil",
+    "remote_scope": {
+     "type": "worldwide",
+     "countries": []
+    }
+   },
+   "expected": {
+    "decision": "qualified",
+    "total": "95",
+    "total_display": "95.00",
+    "gates": {
+     "geography": "pass",
+     "language": "pass",
+     "authorization": "pass",
+     "attendance": "pass",
+     "mandatory_qualifications": "pass"
+    },
+    "pay_status": "meets",
+    "pay_monthly_usd_min": "4000",
+    "pay_monthly_usd_max": "6000",
+    "unknown_dimensions": [],
+    "not_applicable_dimensions": []
+   },
+   "advisory": {
+    "reasons": [
+     "All gates pass, score 95.00 > 90, disclosed pay meets target"
+    ],
+    "server_overrides": []
+   }
+  }
+ ],
+ "dedup": {
+  "canonical_url": [
+   {
+    "input": "https://Jobs.Example.com/Role/123/?utm_source=x&utm_medium=y#apply",
+    "expected": "https://jobs.example.com/Role/123"
+   },
+   {
+    "input": "https://jobs.example.com/role/123",
+    "expected": "https://jobs.example.com/role/123"
+   },
+   {
+    "input": "http://jobs.example.com/role/123/",
+    "expected": "http://jobs.example.com/role/123"
+   },
+   {
+    "input": "https://boards.example.com/acme/jobs/9?gh_src=abc&lever-source=li&ref=keep",
+    "expected": "https://boards.example.com/acme/jobs/9?ref=keep"
+   },
+   {
+    "input": "https://jobs.example.com/a?b=2&a=1",
+    "expected": "https://jobs.example.com/a?a=1&b=2"
+   }
+  ],
+  "ats_key": [
+   {
+    "input": {
+     "company": "Acme, Inc.",
+     "ats_provider": "Greenhouse",
+     "ats_id": "4021"
+    },
+    "expected": "greenhouse|4021|acme"
+   },
+   {
+    "input": {
+     "company": "ACME",
+     "ats_provider": "greenhouse",
+     "ats_id": "4021"
+    },
+    "expected": "greenhouse|4021|acme"
+   },
+   {
+    "input": {
+     "company": "Acme",
+     "ats_provider": null,
+     "ats_id": "4021"
+    },
+    "expected": "-|4021|acme"
+   },
+   {
+    "input": {
+     "company": "Ação Ltda",
+     "ats_provider": "lever",
+     "ats_id": "x-1"
+    },
+    "expected": "lever|x-1|acao"
+   }
+  ],
+  "fuzzy_key": [
+   {
+    "input": {
+     "company": "Acme, Inc.",
+     "title": "Head of SEO",
+     "location": "Remote — Americas"
+    },
+    "expected": "acme|head of seo|remote americas"
+   },
+   {
+    "input": {
+     "company": "ACME",
+     "title": "head of seo ",
+     "location": "remote - americas"
+    },
+    "expected": "acme|head of seo|remote americas"
+   }
+  ]
+ },
+ "ranking": {
+  "rows": [
+   {
+    "id": "a",
+    "seniority_level": "manager",
+    "employer_region": "us",
+    "score": "95",
+    "pay_confidence": "high",
+    "published_date": "2026-12-01"
+   },
+   {
+    "id": "b",
+    "seniority_level": "director",
+    "employer_region": "brazil",
+    "score": "92",
+    "pay_confidence": "high",
+    "published_date": "2026-12-01"
+   },
+   {
+    "id": "c",
+    "seniority_level": "director",
+    "employer_region": "eu",
+    "score": "91",
+    "pay_confidence": "medium",
+    "published_date": "2026-12-02"
+   },
+   {
+    "id": "d",
+    "seniority_level": "vp",
+    "employer_region": "latam",
+    "score": "93",
+    "pay_confidence": null,
+    "published_date": null,
+    "first_seen_at": "2026-12-05T00:00:00Z"
+   },
+   {
+    "id": "e",
+    "seniority_level": "manager",
+    "employer_region": "us",
+    "score": "95",
+    "pay_confidence": "high",
+    "published_date": "2026-12-03"
+   },
+   {
+    "id": "f",
+    "seniority_level": "executive",
+    "employer_region": "unknown",
+    "score": null,
+    "pay_confidence": "low",
+    "published_date": "2026-11-20"
+   },
+   {
+    "id": "g",
+    "seniority_level": "senior_ic",
+    "employer_region": "uk",
+    "score": "99",
+    "pay_confidence": "high",
+    "published_date": "2026-12-04"
+   }
+  ],
+  "expected_order": [
+   "f",
+   "d",
+   "c",
+   "b",
+   "e",
+   "a",
+   "g"
+  ]
+ },
+ "ingest": [
+  {
+   "name": "batch_mock_001.json into an empty store",
+   "batch_file": "samples/batch_mock_001.json",
+   "expected": {
+    "status": "partial",
+    "accepted": 17,
+    "new_jobs": 17,
+    "duplicates": 1,
+    "rejected": 1,
+    "quarantined": 1,
+    "item_errors": 1,
+    "evaluations": [
+     [
+      "=HYPERLINK(\"https://evil.example\") SEO Lead",
+      "review",
+      "95"
+     ],
+     [
+      "AEO/GEO Strategy Lead",
+      "archived",
+      "95"
+     ],
+     [
+      "Content Strategy Manager",
+      "review",
+      "95"
+     ],
+     [
+      "Digital Marketing Manager",
+      "qualified",
+      "95"
+     ],
+     [
+      "Digital PR Manager",
+      "review",
+      "95"
+     ],
+     [
+      "Growth Marketing Manager",
+      "qualified",
+      "95"
+     ],
+     [
+      "Head of Content Strategy",
+      "review",
+      "95"
+     ],
+     [
+      "Head of Growth",
+      "rejected",
+      "95"
+     ],
+     [
+      "Head of SEO",
+      "qualified",
+      "95"
+     ],
+     [
+      "Marketing Automation Manager",
+      "rejected",
+      "95"
+     ],
+     [
+      "PPC Manager",
+      "rejected",
+      "95"
+     ],
+     [
+      "Paid Media Manager",
+      "review",
+      "95"
+     ],
+     [
+      "Performance Marketing Manager",
+      "qualified",
+      "95"
+     ],
+     [
+      "SEO Director",
+      "qualified",
+      "95"
+     ],
+     [
+      "SEO Manager",
+      "rejected",
+      "90"
+     ],
+     [
+      "SEO Manager DACH",
+      "rejected",
+      "95"
+     ],
+     [
+      "Senior SEO Strategist",
+      "qualified",
+      "90.01"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "batch_mock_002.json into an empty store",
+   "batch_file": "samples/batch_mock_002.json",
+   "expected": {
+    "status": "success",
+    "accepted": 4,
+    "new_jobs": 4,
+    "duplicates": 0,
+    "rejected": 0,
+    "quarantined": 0,
+    "item_errors": 0,
+    "evaluations": [
+     [
+      "AEO/GEO Strategy Lead",
+      "review",
+      "95"
+     ],
+     [
+      "Head of AI Search",
+      "qualified",
+      "95"
+     ],
+     [
+      "Head of Content Strategy",
+      "qualified",
+      "95"
+     ],
+     [
+      "Head of SEO",
+      "qualified",
+      "95"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "batch_invalid.json into an empty store",
+   "batch_file": "samples/batch_invalid.json",
+   "expected": {
+    "status": "failed",
+    "accepted": 0,
+    "new_jobs": 0,
+    "duplicates": 0,
+    "rejected": 0,
+    "quarantined": 0,
+    "item_errors": 1,
+    "evaluations": []
+   }
+  },
+  {
+   "name": "rediscovered as expired: manual stage kept, history appended",
+   "steps": [
+    "evaluate job(1) in run c1",
+    "user sets stage Applied",
+    "batch below"
+   ],
+   "batch": {
+    "schema_version": "1.1",
+    "run_id": "c2",
+    "profile_version": "mock-profile",
+    "rubric_version": "1.0",
+    "started_at": "2026-12-09T11:00:00Z",
+    "finished_at": "2026-12-09T11:30:00Z",
+    "jobs": [
+     {
+      "title": "Head of SEO",
+      "company": "Northwind Analytics 1",
+      "recruiter": null,
+      "original_url": "https://jobs.example.com/northwind-analytics-1/1001",
+      "ats_id": null,
+      "sources": [
+       {
+        "name": "Example Board",
+        "type": "board",
+        "url": "https://board.example.org/jobs/1001"
+       }
+      ],
+      "published_date": "2026-12-08",
+      "discovered_at": "2026-12-10T08:00:00Z",
+      "availability": "expired",
+      "availability_evidence": "Apply button live.",
+      "location": "Remote — Americas",
+      "employment_type": "full-time",
+      "seniority": null,
+      "area": "SEO",
+      "description": "Fictional mock posting.",
+      "required_languages": [
+       "en"
+      ],
+      "gates": {
+       "geography": {
+        "status": "pass",
+        "evidence": "Posting text confirms this.",
+        "source_url": null
+       },
+       "language": {
+        "status": "pass",
+        "evidence": "Posting text confirms this.",
+        "source_url": null
+       },
+       "authorization": {
+        "status": "pass",
+        "evidence": "Posting text confirms this.",
+        "source_url": null
+       },
+       "attendance": {
+        "status": "pass",
+        "evidence": "Posting text confirms this.",
+        "source_url": null
+       },
+       "mandatory_qualifications": {
+        "status": "pass",
+        "evidence": "Posting text confirms this.",
+        "source_url": null
+       }
+      },
+      "scores": {
+       "experience": {
+        "score": 95,
+        "evidence": [
+         "Mock evidence reference."
+        ],
+        "explanation": "Mock explanation."
+       },
+       "hard_skills": {
+        "score": 95,
+        "evidence": [
+         "Mock evidence reference."
+        ],
+        "explanation": "Mock explanation."
+       },
+       "responsibilities": {
+        "score": 95,
+        "evidence": [
+         "Mock evidence reference."
+        ],
+        "explanation": "Mock explanation."
+       },
+       "seniority": {
+        "score": 95,
+        "evidence": [
+         "Mock evidence reference."
+        ],
+        "explanation": "Mock explanation."
+       },
+       "tools": {
+        "score": 95,
+        "evidence": [
+         "Mock evidence reference."
+        ],
+        "explanation": "Mock explanation."
+       },
+       "education": {
+        "score": 95,
+        "evidence": [
+         "Mock evidence reference."
+        ],
+        "explanation": "Mock explanation."
+       }
+      },
+      "overall_score": 95.0,
+      "gaps": [],
+      "salary": {
+       "kind": "disclosed",
+       "currency": "USD",
+       "period": "month",
+       "minimum": 4000,
+       "maximum": 6000,
+       "weekly_hours": null,
+       "monthly_usd_min": null,
+       "monthly_usd_max": null,
+       "compensation_basis": "base",
+       "target_assessment": "unknown",
+       "confidence": "high",
+       "source_url": null,
+       "evidence": "Range stated in posting.",
+       "fx_rate_source": null,
+       "recommended_monthly_usd": null
+      },
+      "decision": "archived",
+      "rationale": "Mock rationale.",
+      "evaluated_at": "2026-12-09T11:05:00Z",
+      "employer_region": "us",
+      "remote_scope": {
+       "type": "worldwide",
+       "countries": []
+      }
+     }
+    ],
+    "discovered_count": 1,
+    "source_checks": [],
+    "errors": []
+   },
+   "expected": {
+    "duplicates": 1,
+    "new_jobs": 0,
+    "stage": "Applied",
+    "evaluations_for_job": 2,
+    "latest_decision": "archived"
+   }
+  }
+ ]
+}
