@@ -10,6 +10,7 @@ import copy
 import hashlib
 import json
 from dataclasses import asdict, dataclass, field
+from datetime import UTC, datetime
 
 from . import dedup
 from .config import Config
@@ -47,6 +48,18 @@ def _fingerprint(batch: dict) -> str:
     return hashlib.sha256(
         json.dumps(batch, sort_keys=True, ensure_ascii=False).encode("utf-8")
     ).hexdigest()
+
+
+def _ts(value: str) -> datetime:
+    dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
+
+
+def _later(current: str | None, incoming: str) -> str:
+    """last_seen_at never moves backwards (an older rediscovery must not undo it)."""
+    if current and _ts(current) >= _ts(incoming):
+        return current
+    return incoming
 
 
 def _merge_availability(previous: str | None, incoming: str) -> str:
@@ -120,7 +133,7 @@ def _process_job(repo: Repository, raw_job: dict, batch: dict, config: Config,
             job[name] = raw_job[name]
     if a_key:
         job["ats_key"] = a_key  # keep the stable key in sync when an ATS id appears
-    job["last_seen_at"] = raw_job["discovered_at"]
+    job["last_seen_at"] = _later(job.get("last_seen_at"), raw_job["discovered_at"])
     if availability == "expired" and job.get("availability") != "expired":
         job["expired_at"] = now
     job["availability"] = availability
@@ -148,9 +161,13 @@ def _process_job(repo: Repository, raw_job: dict, batch: dict, config: Config,
     })
 
     initial = "Archived" if ev.decision == "archived" else "New"
-    repo.ensure_application(job["id"], initial, now)
+    app = repo.ensure_application(job["id"], initial, now)
     if ev.decision == "archived":
         repo.system_set_stage(job["id"], "Archived", now)
+    elif app["stage"] == "Archived" and not app["stage_set_manually"]:
+        # Re-posted: the system archived it, the listing is live again -> back to New.
+        # A stage the user chose (even "Archived") is never touched.
+        repo.system_set_stage(job["id"], "New", now)
 
     result.accepted += 1
     result.persisted_ids.append(job["id"])

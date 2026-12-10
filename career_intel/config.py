@@ -37,6 +37,11 @@ def from_dict(data: dict) -> Config:
         raise ValueError(f"weights missing dimensions: {missing}")
     if any(Decimal(str(w)) < 0 for w in weights.values()):
         raise ValueError("weights must be non-negative")
+    if str(data["salary"].get("currency", "USD")).upper() != "USD":
+        raise ValueError("salary.target_monthly must be in USD (the engine compares monthly USD)")
+    if Decimal(str(data.get("minimum_match_exclusive", 90))) < 90:
+        raise ValueError("minimum_match_exclusive below 90 is not allowed: the database refuses "
+                         "'qualified' at or below 90 (evaluations check constraint)")
     return Config(
         version=str(data.get("version", "unknown")),
         weights={d: Decimal(str(weights[d])) for d in DIMENSIONS},
@@ -50,5 +55,7 @@ def from_dict(data: dict) -> Config:
 
 def load_config(path: str | Path | None = None) -> Config:
     path = Path(path or os.environ.get("CI_PREFERENCES_PATH") or DEFAULT_PREFERENCES)
+    if not path.is_absolute():  # relative paths (e.g. from .env) are relative to the project
+        path = PROJECT_ROOT / path
     with path.open(encoding="utf-8") as fh:
         return from_dict(json.load(fh))

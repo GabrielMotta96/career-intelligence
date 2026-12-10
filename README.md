@@ -22,12 +22,15 @@
   - The secret key never leaves the import script, and its database role holds only the privileges the import needs.
   - Untrusted job content is sanitised, with URL validation and CSV formula neutralisation.
 - **Testing:**
-  - 160 offline unit tests.
+  - 178 offline unit and integration tests.
   - Two self-rolling-back SQL test suites (24 access checks, 16 ingestion checks), run on the real Supabase project.
   - An end-to-end run against a local PostgreSQL that mimics Supabase's roles.
   - Mutation checks proving that the tests catch deliberately broken rules.
+  - A live end-to-end validation on the Supabase project (76 checks). It covers import, the dashboard, persistence across sessions, failure handling and cross-user isolation, using fictional data under throwaway test users. An independent review of that run found 9 issues; all were fixed, each with a regression test (see "Validation" below).
 
-**Status:** local dashboard plus a Supabase development project with fictional data. Remote Cowork ingestion and a PC-off scheduled run are the next milestones.
+**Status:** the dashboard and the import are verified end to end against a Supabase development project with fictional data.
+
+**Not operational yet:** the Claude Cowork automation. The remote ingestion connector and a scheduled run with the computer switched off are the next milestones.
 
 **Privacy:** the candidate's resume, profile, preferences, keys and data are kept out of this repository (see `.gitignore`). Values in `config/preferences.example.json` are illustrative, and all sample employers are fictional.
 
@@ -81,7 +84,7 @@ py -3.12 -m venv .venv                      # once (Python 3.12 is required)
 .venv\Scripts\python -m pytest              # 160 tests (no network, fakes only)
 .venv\Scripts\ruff check .
 ```
-`CI_STORE_PATH` overrides the store file (default `data/local_store.json`, gitignored). `CI_PREFERENCES_PATH` can point to your private `profile/search_preferences.json`. By default the non-private `config/preferences.example.json` is used (same weights, threshold and target).
+`CI_STORE_PATH` overrides the store file (default `data/local_store.json`, gitignored). `CI_PREFERENCES_PATH` can point to your private `profile/search_preferences.json`. By default the non-private `config/preferences.example.json` is used (same weights and threshold; its salary target is an illustrative value). `scripts/import_batch.py` refuses to write real batches with the example file.
 
 ### Layout
 | Path | Purpose |
@@ -257,3 +260,35 @@ The **PC-off integration test stays mandatory** before enabling the schedule. Wi
 - **Published as a public portfolio repository with a fresh single-commit history.**
   - The example salary target was changed to an illustrative value (3,500), and the spec now refers to a private target. The samples and their outcomes are unchanged.
   - The earlier private history is kept only locally, on the `private-history` branch, which is never pushed.
+
+
+## Validation — Supabase end to end (2026-12-10)
+The dashboard was checked against the real Supabase dev project, not assumed. Test data was fictional and confined to two throwaway test users (`tester-a` / `tester-b @example.invalid`, random passwords never displayed). The owner's rows were only counted, before and after every run, and are unchanged.
+
+| Area | Result |
+|---|---|
+| Connection and schema (read-only): Data API, all 10 tables and every column the app reads, both functions exposed, anonymous access refused | PASS (18/18) |
+| End to end on the live project: CLI import → database → dashboard sign-in → all 7 pages → favorite/stage changes → new session → second batch → replay, corrupted batch, outage, cross-user attacks | PASS (76/76 first run; re-run after fixes 75/76, where the 1 failure was the check's own empty-account assumption; replaced by a separate isolation check, 8/8) |
+| Business rules on live data: strict >90, gates, pay target from the private preferences, estimate confidence, expired → archived, ranking, employer region never changes the score | PASS |
+| Local Postgres replica (migrations + SQL tests + Python round trip) | PASS (32 checks) |
+| Unit and integration tests / lint / dependency check | PASS (178 tests, `ruff` clean, `pip check` clean) |
+| Claude Cowork writing remotely with the PC off | NOT TESTED; no remote endpoint exists yet |
+
+**Fixed during validation** (each has a regression test in `tests/test_review_round2.py`):
+- An older rediscovery moved `last_seen_at` backwards, and the database then refused the whole batch.
+- A float `discovered_count` (e.g. `5.0`) was refused by the database.
+- Without `CI_PREFERENCES_PATH` the importer silently used the example salary target; it now refuses to write real batches with the example file. A relative `CI_PREFERENCES_PATH` now resolves from the project folder. Non-USD targets and thresholds below 90 are refused.
+- The dashboard loaded every `.env` value into its process, including the secret key; it now loads only an allow-list.
+- A job that was re-posted after expiring stayed Archived; it now returns to New unless the user set the stage.
+- Paging could stop early if the server returns fewer rows than requested; it now uses the exact total.
+- A network blip during token refresh signed the user out; only a refused refresh does now.
+- Agent run errors were rendered as Markdown; they are now escaped.
+- A source first seen in a source check kept an empty type.
+
+**Remaining limitations found by the review:**
+- The backup reads tables one by one (not one snapshot), and the backup is not yet a complete restore file. A restore script is still required before real data.
+- The >90 threshold is also enforced by a check constraint on `evaluations` (a `qualified` evaluation needs a score above 90). This is why preferences may not lower it.
+- The database accepts any well-formed `last_seen_at`; protection against moving it backwards is in the Python engine only.
+- Test users and their fictional rows remain in the dev project until the planned pre-real-data reset; the evaluation tables are append-only, so they cannot be deleted row by row.
+
+**Cowork integration, recommended approach** (Anthropic and Supabase docs checked 2026-12-10). A remote MCP server on a Supabase Edge Function exposes only `ingest_batch`, `lookup_job` and `get_config`. It authenticates with a per-connector token (custom connector, static header) or Supabase's OAuth server, and it calls the existing `ingest_apply` with the service key, kept as a function secret. Cowork never gets SQL or admin access. Open design decision: the scoring engine is Python, and Edge Functions run TypeScript. The options are an inbox table processed by the Python importer (simplest, but it still needs this PC for processing), a TypeScript port of the engine, or a hosted Python service.

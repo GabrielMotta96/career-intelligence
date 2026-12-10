@@ -5,7 +5,7 @@ from career_intel.mock import salary
 
 
 def test_annual_and_hourly_normalisation():
-    assert comp.to_monthly(36000, "year") == Decimal(3000)
+    assert comp.to_monthly(48000, "year") == Decimal(4000)
     assert comp.to_monthly(30, "hour", 40) == Decimal(30 * 40 * 52) / 12
     assert comp.to_monthly(30, "hour", None) is None  # hours unknown -> no assumption
     assert comp.to_monthly(500, "day") is None

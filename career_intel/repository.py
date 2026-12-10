@@ -151,7 +151,8 @@ class Repository:
         reg = self.state["sources"].setdefault(
             source["name"], {"name": source["name"], "type": source["type"], "checks": []}
         )
-        reg.setdefault("type", source["type"])
+        if reg.get("type") is None:
+            reg["type"] = source["type"]
         return True
 
     def sources_for(self, job_id: str) -> list[dict]:

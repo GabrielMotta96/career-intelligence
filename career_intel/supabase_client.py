@@ -39,8 +39,14 @@ class AuthError(SupabaseError):
 
 
 # ---------------------------------------------------------------- settings
-def load_dotenv(path: str | Path) -> None:
-    """Read KEY=value lines into os.environ without overriding variables already set."""
+DASHBOARD_ENV = frozenset({"SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "CI_BACKEND",
+                           "CI_PREFERENCES_PATH", "CI_STORE_PATH", "APP_ENV"})
+
+
+def load_dotenv(path: str | Path, only: frozenset[str] | None = None) -> None:
+    """Read KEY=value lines into os.environ without overriding variables already set.
+
+    ``only`` limits which keys are loaded (the dashboard never loads the secret key)."""
     path = Path(path)
     if not path.exists():
         return
@@ -50,7 +56,7 @@ def load_dotenv(path: str | Path) -> None:
             continue
         key, value = line.split("=", 1)
         key, value = key.strip(), value.strip().strip('"').strip("'")
-        if key and key not in os.environ:
+        if key and key not in os.environ and (only is None or key in only):
             os.environ[key] = value
 
 
@@ -101,6 +107,14 @@ def _raise_for(resp: httpx.Response, what: str) -> None:
     raise cls(f"{what} failed (HTTP {resp.status_code}){detail}")
 
 
+def _total(content_range: str | None, fallback: int) -> int:
+    # PostgREST: "0-24/321" (or "*/0" when empty). Without a total, trust the page.
+    try:
+        return int((content_range or "").rsplit("/", 1)[1])
+    except (IndexError, ValueError):
+        return fallback
+
+
 def _send(http: httpx.Client, what: str, method: str, url: str, **kw) -> httpx.Response:
     try:
         resp = http.request(method, url, **kw)
@@ -126,16 +140,22 @@ class RestClient:
         self._http.close()
 
     def select(self, table: str, columns: str, filters: dict[str, str], order: str) -> list[dict]:
+        """All matching rows. Pages until the exact total is read, so a server row cap
+        smaller than PAGE_SIZE can never silently truncate the result."""
         rows: list[dict] = []
-        offset = 0
-        while True:
+        total: int | None = None
+        while total is None or len(rows) < total:
             params = {"select": columns, "order": order, "limit": str(PAGE_SIZE),
-                      "offset": str(offset), **filters}
-            page = _send(self._http, f"read {table}", "GET", f"/{table}", params=params).json()
+                      "offset": str(len(rows)), **filters}
+            resp = _send(self._http, f"read {table}", "GET", f"/{table}", params=params,
+                         headers={"Prefer": "count=exact"})
+            page = resp.json()
+            if total is None:
+                total = _total(resp.headers.get("content-range"), len(page))
+            if not page:
+                break
             rows.extend(page)
-            if len(page) < PAGE_SIZE:
-                return rows
-            offset += PAGE_SIZE
+        return rows
 
     def update(self, table: str, values: dict, filters: dict[str, str]) -> int:
         resp = _send(self._http, f"update {table}", "PATCH", f"/{table}", params=filters,

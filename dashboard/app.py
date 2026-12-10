@@ -70,9 +70,11 @@ def current_session() -> dict | None:
         try:
             session = sbc.refresh(sb_settings(), session)
             st.session_state["sb_session"] = session
-        except sbc.SupabaseError:
+        except sbc.AuthError:  # refresh refused: sign in again
             st.session_state.pop("sb_session", None)
             return None
+        except sbc.SupabaseError:  # transient (network): keep the session, the page shows the error
+            pass
     return session
 
 
@@ -213,7 +215,7 @@ def page_overview() -> None:
                      f"duplicates {res['duplicates']} · rejected {res['rejected']} · "
                      f"quarantined {res['quarantined']}")
             for e in run.get("agent_errors", []):
-                st.warning(clean_text(e, 300))
+                st.warning(md_escape(clean_text(e, 300)))  # agent text: no live Markdown links
         else:
             st.write("No runs recorded.")
         if o["quarantined"]:
@@ -600,7 +602,8 @@ def supabase_shell() -> bool:
 
 def main() -> None:
     st.set_page_config(page_title="Career Intelligence", layout="wide")
-    sbc.load_dotenv(ROOT / ".env")  # never overrides variables already set; values not shown
+    # Allow-list: the dashboard process never loads the secret key into its environment.
+    sbc.load_dotenv(ROOT / ".env", only=sbc.DASHBOARD_ENV)
     if on_supabase():
         if not supabase_shell():
             return

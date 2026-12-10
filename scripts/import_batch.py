@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from career_intel.config import load_config  # noqa: E402
+from career_intel.config import DEFAULT_PREFERENCES, load_config  # noqa: E402
 from career_intel.supabase_client import (  # noqa: E402
     SupabaseError,
     load_dotenv,
@@ -54,10 +54,22 @@ def main(argv: list[str] | None = None) -> int:
     except SupabaseError as exc:
         print(f"Cannot start: {exc}")
         return 2
-    config = load_config()
+    try:
+        config = load_config()
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"Cannot start: preferences file could not be loaded ({type(exc).__name__}: {exc})")
+        return 2
+    example = config.version == load_config(DEFAULT_PREFERENCES).version
+    if example and args.files and not args.dry_run:
+        # Real batches must be scored with the owner's private preferences (real target).
+        print("Cannot start: real batches need your private preferences. Set "
+              "CI_PREFERENCES_PATH=profile/search_preferences.json in .env "
+              "(the example settings are only for --samples and --dry-run).")
+        return 2
     project = settings.url.split("//", 1)[1].split(".", 1)[0]
     mode = "DRY RUN (nothing will be written)" if args.dry_run else "WRITE"
-    print(f"Supabase project: {project} · mode: {mode}")
+    print(f"Supabase project: {project} · mode: {mode} · preferences: "
+          f"{'example (illustrative)' if example else 'private'} (version {config.version})")
 
     client = service_client(settings)
     failures = 0
@@ -73,6 +85,11 @@ def main(argv: list[str] | None = None) -> int:
                                                  save=not args.dry_run)
             except SupabaseError as exc:
                 print(f"{path.name}: NOT SAVED (nothing from this batch was written) — {exc}")
+                failures += 1
+                continue
+            except Exception as exc:  # e.g. data changed while loading: report, keep going
+                print(f"{path.name}: UNCERTAIN — unexpected {type(exc).__name__}. Run the same "
+                      "command again: a saved batch is recognised and not written twice.")
                 failures += 1
                 continue
             summary = {k: v for k, v in result.to_dict().items() if k != "persisted_ids"}

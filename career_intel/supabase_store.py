@@ -157,6 +157,7 @@ def build_payload(before: dict, after: dict) -> dict | None:
         r = after["runs"][new_runs[0]]
         res = r["result"]
         run = {"run_key": r["run_id"], **{k: r[k] for k in _RUN_FIELDS},
+               "discovered_count": int(r["discovered_count"]),  # JSON 5.0 is valid; SQL needs 5
                **{k: res[k] for k in ("accepted", "new_jobs", "duplicates", "rejected",
                                       "quarantined")},
                "item_errors": res["errors"]}

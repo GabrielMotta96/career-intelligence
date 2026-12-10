@@ -264,3 +264,13 @@ def test_employer_region_never_affects_score(cfg):
     totals = {evaluate(job(employer_region=r), cfg).total for r in ("us", "eu", "brazil", "other")}
     assert len(totals) == 1
 
+
+
+def test_relative_preferences_path_resolves_from_project_root(monkeypatch, tmp_path):
+    # A relative CI_PREFERENCES_PATH (as written in .env) must not depend on the working
+    # directory, or the import script could silently score with the wrong config.
+    from career_intel import config as config_mod
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("CI_PREFERENCES_PATH", "config/preferences.example.json")
+    assert config_mod.load_config().version == "example-1.0"

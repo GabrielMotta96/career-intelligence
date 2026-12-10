@@ -88,3 +88,9 @@ Each milestone requires a working demo, tests, updated README, limitations and e
     - salary target replaced by an illustrative value in the example config, and redacted in `PROJECT_SPEC.md`; the original is kept privately in `profile/_backup/`;
     - recruiter-facing intro added to `README.md`;
     - fresh single-commit history, with the old history kept local on branch `private-history`.
+- **2026-12-10, end-to-end validation (Supabase dev project):**
+  - Scope approved by the candidate: two throwaway test users with fictional data; owner rows untouched (verified by counts).
+  - Read-only checks 18/18; live end to end 76/76.
+  - Independent review: no critical issues. 9 findings fixed with regression tests: last_seen going backwards, float counts, the example-config fallback, the dashboard loading the secret key, re-posted jobs staying archived, paging, sign-out on network errors, Markdown in run errors, and empty source type.
+  - Re-run after the fixes: 75/76, where the only failure was a check that assumed an empty test account, plus 8/8 on cross-user isolation. 178 tests pass.
+  - Open: backup consistency/restore, Cowork remote endpoint (Edge Function MCP; Python-vs-TypeScript engine decision), PC-off test.

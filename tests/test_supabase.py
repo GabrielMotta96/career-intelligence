@@ -142,7 +142,8 @@ def test_select_reads_every_page():
     def handler(req):
         offset = int(req.url.params["offset"])
         n = sbc.PAGE_SIZE if offset == 0 else 5
-        return httpx.Response(200, json=[{"i": offset + i} for i in range(n)])
+        return httpx.Response(200, json=[{"i": offset + i} for i in range(n)],
+                              headers={"Content-Range": f"{offset}-{offset + n - 1}/{sbc.PAGE_SIZE + 5}"})
 
     c = sbc.service_client(settings(), transport(handler, seen))
     rows = c.select("jobs", "id", {}, "id.asc")
@@ -326,7 +327,7 @@ def _run_main(root: str) -> None:
 def supabase_mode(monkeypatch):
     env(monkeypatch, SUPABASE_SECRET_KEY="", CI_OWNER_USER_ID="")
     monkeypatch.setenv("CI_BACKEND", "supabase")
-    monkeypatch.setattr(sbc, "load_dotenv", lambda path: None)  # never read the real .env
+    monkeypatch.setattr(sbc, "load_dotenv", lambda path, only=None: None)  # never read the real .env
 
 
 def test_supabase_mode_requires_sign_in(supabase_mode):
