@@ -118,7 +118,21 @@ Both new SQL files and the Python code were run together against a throwaway loc
 Migration `20261211090000_ingest_serialization.sql` makes overlapping imports safe: one at a time per owner, and an import computed from data that changed in the meantime is refused and recomputed. Apply it before any unattended (scheduled) import.
 1. Take a backup and verify it: `scripts/backup_supabase.py`, then `--verify` (see `docs/BACKUP_AND_RECOVERY.md`).
 2. SQL Editor → paste the whole migration → **Run**. Expected: "Success. No rows returned".
-3. Run `supabase/tests/ingest_serialization_test.sql`. Expected: `ERROR: ALL 6 SERIALIZATION TESTS PASSED - this error is expected...`
+3. Run `supabase/tests/ingest_serialization_test.sql`. Expected: `ERROR: ALL 8 SERIALIZATION TESTS PASSED - this error is expected...` *(8 since 2026-12-11: an import without `base_runs` is now refused)*
 4. Run `supabase/tests/ingest_test.sql` and `access_test.sql` again. Expected: 16 and 24 passed.
 
 The importer already works both before and after this migration. **To undo it**, run `supabase/rollback/20261211090000_ingest_serialization.down.sql`.
+
+## 11. Connector functions (only after the owner approves; after section 10)
+Migration `20261211100000_connector.sql` adds what the Cowork connector needs:
+- the approved configuration with profile text and versions;
+- the ingestion context, lookup, rate limit and call log functions;
+- the append-only `connector_calls` table.
+
+It changes no existing data.
+1. Take a backup and verify it.
+2. SQL Editor → paste the whole migration → **Run**. Expected: "Success. No rows returned".
+3. Run `supabase/tests/connector_test.sql`. Expected: `ERROR: ALL 16 CONNECTOR TESTS PASSED - this error is expected...`
+4. Run `ingest_test.sql`, `access_test.sql` and `ingest_serialization_test.sql` again. Expected: 16, 24 and 8.
+
+**To undo it**, first stop and remove the `ci-connector` function. Then run `supabase/rollback/20261211100000_connector.down.sql`, which drops the call log and the profile columns, so take a backup first. Full deployment order: `docs/DEPLOYMENT_CHECKPOINT.md`.

@@ -19,6 +19,7 @@ from .sanitize import safe_url
 from .scoring import NA_ALLOWED
 
 MAX_BATCH_BYTES = 2_000_000
+MAX_SAFE_INT = 2**53 - 1  # larger integers are not exact in JavaScript
 
 
 class BatchRejected(ValueError):
@@ -59,11 +60,57 @@ def parse_batch(raw: str | bytes | dict) -> dict:
         raise BatchRejected([f"batch exceeds {MAX_BATCH_BYTES} bytes"])
     try:
         data = json.loads(raw.decode("utf-8-sig"), parse_constant=_reject_constant)
+    except RecursionError:
+        raise BatchRejected([TOO_DEEP]) from None
     except (ValueError, UnicodeDecodeError) as exc:
         raise BatchRejected([f"invalid JSON: {exc}"]) from None
     if not isinstance(data, dict):
         raise BatchRejected(["batch must be a JSON object"])
+    if _too_deep(data):
+        raise BatchRejected([TOO_DEEP])
+    if _has_unsafe_int(data):
+        raise BatchRejected([f"integer outside +/-{MAX_SAFE_INT} (not exact in every engine)"])
+    bad = _bad_text(data)
+    if bad:
+        raise BatchRejected([bad])
     return data
+
+
+MAX_DEPTH = 512
+TOO_DEEP = f"invalid JSON: nested deeper than {MAX_DEPTH} levels"
+
+
+def _too_deep(value) -> bool:
+    """A value nested deeper than MAX_DEPTH levels (the top object is level 0)."""
+    stack = [(value, 0)]
+    while stack:
+        v, depth = stack.pop()
+        if depth > MAX_DEPTH:
+            return True
+        if isinstance(v, dict):
+            stack.extend((x, depth + 1) for x in v.values())
+        elif isinstance(v, list):
+            stack.extend((x, depth + 1) for x in v)
+    return False
+
+
+def _bad_text(value) -> str | None:
+    """Text the database cannot store: NUL characters and unpaired UTF-16 surrogates
+    (both are possible through JSON escapes such as \\u0000 or \\ud800)."""
+    stack = [value]
+    while stack:
+        v = stack.pop()
+        if isinstance(v, dict):
+            stack.extend(v.keys())
+            stack.extend(v.values())
+        elif isinstance(v, list):
+            stack.extend(v)
+        elif isinstance(v, str):
+            if "\x00" in v:
+                return "text contains a NUL character (\\u0000), which cannot be stored"
+            if any("\ud800" <= c <= "\udfff" for c in v):
+                return "text contains an unpaired UTF-16 surrogate (invalid Unicode)"
+    return None
 
 
 def _path(err) -> str:
@@ -80,8 +127,25 @@ def _has_non_finite(value) -> bool:
     return False
 
 
+def _has_unsafe_int(value) -> bool:
+    stack = [value]  # iterative: deeply nested input must not exhaust Python's recursion limit
+    while stack:
+        v = stack.pop()
+        if isinstance(v, bool):
+            continue
+        if isinstance(v, int):
+            if abs(v) > MAX_SAFE_INT:
+                return True
+        elif isinstance(v, dict):
+            stack.extend(v.values())
+        elif isinstance(v, list):
+            stack.extend(v)
+    return False
+
+
 def _parse_dt(value: str) -> datetime:
-    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    # RFC 3339 allows lower-case "t" and "z" (the schema accepts them); fromisoformat does not.
+    return datetime.fromisoformat(value.upper().replace("Z", "+00:00"))
 
 
 def _filled(value) -> bool:
@@ -90,6 +154,9 @@ def _filled(value) -> bool:
 
 def _job_cross_checks(job: dict) -> list[str]:
     errors: list[str] = []
+    for name in ("discovered_at", "evaluated_at"):
+        if job[name].endswith("\n"):
+            errors.append(f"{name}: not a valid RFC 3339 date-time")
     if _has_non_finite(job):
         errors.append("non-finite number present")
     urls = [job["original_url"]] + [s["url"] for s in job["sources"]]
@@ -98,7 +165,7 @@ def _job_cross_checks(job: dict) -> list[str]:
         urls.append(job["salary"]["source_url"])
     for url in urls:
         if safe_url(url) is None:
-            errors.append(f"unsafe or malformed URL: {url[:200]!r}")
+            errors.append("unsafe or malformed URL (only public http/https addresses are accepted)")
     sal = job["salary"]
     if sal["minimum"] is not None and sal["maximum"] is not None and sal["minimum"] > sal["maximum"]:
         errors.append("salary minimum greater than maximum")
@@ -120,7 +187,7 @@ def _job_cross_checks(job: dict) -> list[str]:
     for dim, item in job["scores"].items():
         if item.get("not_applicable"):
             if dim not in NA_ALLOWED:
-                errors.append(f"score '{dim}' cannot be not_applicable (only {sorted(NA_ALLOWED)})")
+                errors.append(f"score '{dim}' cannot be not_applicable")
             if item["score"] is not None:
                 errors.append(f"score '{dim}' marked not_applicable must have null score")
             if not _filled(item["explanation"]):
@@ -143,6 +210,11 @@ def validate_batch(raw: str | bytes | dict, config: Config) -> ValidationReport:
     if batch_errors:
         raise BatchRejected(batch_errors)
 
+    # The schema's date-time check (like any Python "$" regex) lets one trailing newline
+    # through; such a value cannot be parsed or compared, so it is refused here.
+    for name in ("started_at", "finished_at"):
+        if batch[name].endswith("\n"):
+            raise BatchRejected([f"{name}: not a valid RFC 3339 date-time"])
     jobs = batch["jobs"]
     if len(jobs) > config.max_jobs_per_run:
         raise BatchRejected([f"batch has {len(jobs)} jobs; limit is {config.max_jobs_per_run}"])
@@ -152,7 +224,7 @@ def validate_batch(raw: str | bytes | dict, config: Config) -> ValidationReport:
         raise BatchRejected(["finished_at is before started_at"])
     for check in batch["source_checks"]:
         if safe_url(check["url"]) is None:
-            raise BatchRejected([f"unsafe source_check URL: {check['url'][:200]!r}"])
+            raise BatchRejected(["unsafe source_check URL"])
 
     for i, job in enumerate(jobs):
         if i in item_errors:

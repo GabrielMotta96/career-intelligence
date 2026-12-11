@@ -17,7 +17,7 @@ from decimal import Decimal
 
 from . import compensation as comp
 from .config import Config
-from .scoring import ScoreResult, compute_score, format_score, passes_threshold
+from .scoring import ScoreResult, compute_score, format_score, num_text, passes_threshold
 
 GATES = ("geography", "language", "authorization", "attendance", "mandatory_qualifications")
 
@@ -49,16 +49,35 @@ class Evaluation:
         return self.score.total
 
 
+# Separators between several languages in one label: , ; / & + | and the words
+# and / or (English), e / ou (Portuguese), y / o (Spanish).
+_LANGUAGE_SPLIT = re.compile(r"[,;/&+|]|\s(?:and|or|e|ou|y|o)\s")
+_LANGUAGE_TAG = re.compile(r"[a-z]{2}(?:[-_][a-z0-9]{1,8})*")
+
+
 def language_codes(label: str) -> set[str]:
     """Map "English (C1)", "Fluent Spanish", "pt-BR", "English and German" to ISO 639-1 codes.
 
-    An empty set means the label was not recognised.
+    A label naming several languages is split, and EVERY part must be recognised: an empty
+    set means the label (or one of its parts) was not recognised, so the gate cannot pass on
+    it. This way "en-US, German" or "English and Catalan" can never count as English only.
     """
-    text = label.strip().lower()
-    head = re.split(r"[-_]", text)[0]
-    if head in LANGUAGE_CODES:
-        return {head}
-    return {LANGUAGE_NAMES[w] for w in re.findall(r"[^\W\d_]+", text) if w in LANGUAGE_NAMES}
+    codes: set[str] = set()
+    for part in _LANGUAGE_SPLIT.split(label.strip().lower()):
+        part = part.strip()
+        if not part:
+            continue
+        found = _part_codes(part)
+        if not found:
+            return set()
+        codes |= found
+    return codes
+
+
+def _part_codes(part: str) -> set[str]:
+    if _LANGUAGE_TAG.fullmatch(part) and re.split(r"[-_]", part)[0] in LANGUAGE_CODES:
+        return {re.split(r"[-_]", part)[0]}
+    return {LANGUAGE_NAMES[w] for w in re.findall(r"[^\W\d_]+", part) if w in LANGUAGE_NAMES}
 
 
 def server_gate_checks(job: dict, config: Config) -> tuple[dict[str, str], list[str]]:
@@ -117,7 +136,7 @@ def evaluate(job: dict, config: Config) -> Evaluation:
 
     if not passes_threshold(score.total, config):
         reasons.append(
-            f"Score {format_score(score.total)} is not strictly above {config.threshold}"
+            f"Score {format_score(score.total)} is not strictly above {num_text(config.threshold)}"
         )
         return done("rejected")
 
@@ -142,6 +161,7 @@ def evaluate(job: dict, config: Config) -> Evaluation:
         return done("review")
 
     reasons.append(
-        f"All gates pass, score {format_score(score.total)} > {config.threshold}, {pay.reason.lower()}"
+        f"All gates pass, score {format_score(score.total)} > {num_text(config.threshold)}, "
+        f"{pay.reason.lower()}"
     )
     return done("qualified")

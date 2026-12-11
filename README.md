@@ -310,3 +310,36 @@ Everything below was built and tested **locally**. Nothing was deployed, no migr
 - **One set of business rules:** `conformance/cases.v1.json` holds cases with expected results (decisions, exact scores, gates, pay, dedup, ranking, ingestion). Any future engine must match it 100%, and a test fails if the Python rules change without the fixture.
 - **Plan for the remote connector:** `docs/COWORK_INTEGRATION_PLAN.md` covers option B vs C, the 3-tool MCP connector, authentication, migrations, security controls, costs, deployment, rollback and the computer-off acceptance test.
 - Tests: 200 offline tests, `ruff` clean, `pip check` clean.
+
+## Implemented vs planned (updated 2026-12-11)
+**Implemented and working today**, on the Supabase development project:
+- The Python engine: validation, exact scoring, gates, pay normalisation, deduplication and ranking.
+- The Streamlit dashboard, with Supabase sign-in and row-level security.
+- Manual imports of batches into Supabase.
+- Read-only backups with verification, and a restore generator.
+- Fictional sample data only.
+
+**Built and tested locally, NOT deployed** (each needs the owner's approval; see `docs/DEPLOYMENT_CHECKPOINT.md`):
+- **TypeScript engine** (`supabase/functions/_shared/engine/`). It matches the Python engine on 100% of the shared conformance cases, including exact stored text.
+- **Restricted MCP connector** `ci-connector`, with three tools: `get_config`, `lookup_job` and `ingest_batch`. It has:
+  - token authentication with rotation;
+  - per-owner isolation, rate and size limits;
+  - idempotent, concurrency-safe saving;
+  - an audit log and sanitised errors.
+- **Migrations** `20261211090000_ingest_serialization.sql` and `20261211100000_connector.sql`, each with a tested rollback.
+- **Scripts:** `scripts/prepare_private_config.py` (writes, never uploads, the approved private configuration) and `scripts/new_connector_token.py`.
+
+**Planned, not built:**
+- The Cowork scheduled task and its prompt for the three tools.
+- An "Automation" panel in the dashboard.
+- Least-privilege database role for the connector, instead of a `service_role` secret key.
+- Snapshot-based backups.
+- **The computer-off acceptance test.** It is mandatory before the automation can be called operational.
+
+**The Cowork automation is not operational yet.**
+
+Tests (2026-12-11):
+- Python: 268 passed.
+- TypeScript: 116 passed, including the real-SQL integration (13 steps).
+- SQL suites: 16 + 24 + 8 + 16.
+- Rollback: verified.

@@ -12,7 +12,7 @@ Rules (profile/evaluation_rules.md):
 from __future__ import annotations
 
 from dataclasses import dataclass
-from decimal import ROUND_DOWN, Decimal
+from decimal import ROUND_DOWN, Context, Decimal
 
 from .config import DIMENSIONS, Config
 
@@ -34,6 +34,18 @@ def to_decimal(value) -> Decimal:
     if isinstance(value, bool):
         raise TypeError("boolean is not a score")
     return Decimal(str(value))
+
+
+def num_text(value) -> str | None:
+    """Canonical text of a number for storage and messages: plain notation, no exponent, no
+    trailing zeros ("95", "93.5", "0.0000001"). Both engines produce exactly this text, so the
+    database receives the same digits whichever engine computed them."""
+    if value is None:
+        return None
+    d = value if isinstance(value, Decimal) else to_decimal(value)
+    if d.is_zero():
+        return "0"
+    return format(d.normalize(Context(prec=100)), "f")
 
 
 def compute_score(scores: dict, config: Config) -> ScoreResult:

@@ -18,3 +18,21 @@
 - The weights, threshold, gate names, languages and pay target are data in the preferences file. They are not code in either engine.
 - A change to the Python rules makes `tests/test_conformance.py` fail until `scripts/build_conformance_cases.py` regenerates this file. Commit the code and the fixture together, then port the change and re-run the other engine's conformance run.
 - Production uses the private preferences, supplied by `get_config`/the server. These cases use the public illustrative file, which has the same rules with a different salary target.
+
+## TypeScript runner (added 2026-12-11)
+`supabase/functions/tests/conformance_test.ts` runs every case on the Edge Function engine:
+```
+deno test --allow-read --allow-env supabase/functions/tests/
+```
+Currently 92 tests, 100% passing.
+
+**Stricter than above:** reasons, server overrides and the stored number text (`num_text`: plain, no exponent, no trailing zeros) are compared **exactly**, because they are stored in the database.
+
+**`primitives` section:** low-level behaviour both engines must share:
+- float formatting and JSON dumps, for the run fingerprint;
+- URL safety, canonical URLs and IPv6;
+- RFC 3339, date and URI format checks;
+- Unicode folding, including characters newer than Python's Unicode version;
+- language-label parsing.
+
+`scripts/gen_ts_unicode_tables.py --check` verifies that the TypeScript character tables still match Python's.

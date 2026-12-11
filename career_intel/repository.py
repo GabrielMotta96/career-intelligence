@@ -21,6 +21,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 STAGES = ("New", "Saved", "Applied", "Interview", "Offer", "Rejected", "Archived")
+# Marker in an evaluation's server_overrides: the sighting was older than the newest one
+# already known. It is kept for history and source attribution only (owner rule, 2026-12-11).
+OLDER_SIGHTING = "older_sighting"
 
 
 def utcnow() -> str:
@@ -126,6 +129,15 @@ class Repository:
         self.state["evaluations"].append(evaluation)
         return evaluation
 
+    def replace_evaluation(self, evaluation: dict) -> dict:
+        """Replace the evaluation of the batch being ingested (same job and run) in place,
+        keeping its id and position. Only for a newer sighting in the same, uncommitted run."""
+        for i, e in enumerate(self.state["evaluations"]):
+            if e["job_id"] == evaluation["job_id"] and e["run_id"] == evaluation["run_id"]:
+                self.state["evaluations"][i] = dict(evaluation, id=e["id"], seq=e["seq"])
+                return self.state["evaluations"][i]
+        raise ValueError("no evaluation for this job and run to replace")
+
     def has_evaluation(self, job_id: str, run_id: str) -> bool:
         return any(
             e["job_id"] == job_id and e["run_id"] == run_id for e in self.state["evaluations"]
@@ -136,8 +148,10 @@ class Repository:
         return sorted(evs, key=lambda e: e["seq"])  # ingestion order; agent timestamps are untrusted
 
     def latest_evaluation(self, job_id: str) -> dict | None:
+        """The evaluation of the newest sighting (older sightings are history only)."""
         evs = self.evaluations_for(job_id)
-        return evs[-1] if evs else None
+        current = [e for e in evs if OLDER_SIGHTING not in (e.get("server_overrides") or [])]
+        return (current or evs)[-1] if evs else None
 
     # ---- sources ----------------------------------------------------------
     def link_source(self, job_id: str, source: dict, run_id: str, at: str) -> bool:

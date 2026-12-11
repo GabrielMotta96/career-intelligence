@@ -3,7 +3,7 @@
 -- Run AFTER that migration, on the DEVELOPMENT project (SQL Editor). Like the other tests it
 -- creates a throwaway user and ALWAYS ends with an error so that everything is rolled back.
 -- Expected final message:
---   ERROR: ALL 6 SERIALIZATION TESTS PASSED - this error is expected; it rolls back all test data.
+--   ERROR: ALL 8 SERIALIZATION TESTS PASSED - this error is expected; it rolls back all test data.
 -- ============================================================================
 do $$
 declare
@@ -58,6 +58,25 @@ begin
   begin
     perform public.ingest_apply(ua, jsonb_build_object('base_runs', 'two', 'run', run));
     raise exception 'FAIL S5: malformed base_runs accepted' using errcode = 'P0003';
+  exception when invalid_parameter_value then ok := ok + 1;
+  end;
+
+  -- S7 omitting the state version cannot skip the stale-state check
+  begin
+    perform public.ingest_apply(ua, jsonb_build_object('run', run || '{"run_key":"st-run-3","fingerprint":"f3"}'));
+    raise exception 'FAIL S7: payload without base_runs accepted' using errcode = 'P0003';
+  exception when invalid_parameter_value then ok := ok + 1;
+  end;
+
+  -- S8 fractional, negative and huge versions are refused
+  begin
+    perform public.ingest_apply(ua, jsonb_build_object('base_runs', 2.5, 'run', run));
+    raise exception 'FAIL S8: fractional base_runs accepted' using errcode = 'P0003';
+  exception when invalid_parameter_value then null;
+  end;
+  begin
+    perform public.ingest_apply(ua, jsonb_build_object('base_runs', -1, 'run', run));
+    raise exception 'FAIL S8: negative base_runs accepted' using errcode = 'P0003';
   exception when invalid_parameter_value then ok := ok + 1;
   end;
 

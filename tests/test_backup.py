@@ -108,7 +108,11 @@ def test_restore_sql_is_guarded_and_quoted():
     assert sql.startswith("-- Career Intelligence restore script. CONTAINS PRIVATE DATA")
     assert "begin;" in sql and sql.rstrip().splitlines()[-2] == "commit;"
     assert "restore refused: this project already has" in sql and "does not exist" in sql
-    assert "insert into public.evaluations overriding system value" in sql
+    # shared generated numbers are issued afresh, in the original order, never copied
+    assert "overriding system value" not in sql and "setval" not in sql
+    assert '"seq"' not in sql.split("insert into public.evaluations (")[1].split(")")[0]
+    assert "order by seq;" in sql and "order by id;" in sql
+    assert "pg_advisory_xact_lock(hashtextextended('career-intelligence:ingest:'" in sql
     assert "insert into public.source_checks" not in sql  # empty tables are skipped
     code = "\n".join(ln for ln in sql.lower().splitlines() if not ln.startswith("--"))
     assert not any(w in code for w in ("delete", "truncate", "update ", "drop "))
@@ -164,3 +168,26 @@ def test_backup_is_read_only_and_leaves_no_temp_file(tmp_path):
     doc = bk.take_backup(SelectOnly().select, OWNER, "proj")
     path = backup_supabase.write_backup(doc, tmp_path)
     assert sorted(p.name for p in tmp_path.iterdir()) == [path.name, path.name + ".sha256"]
+
+
+def test_preferences_are_covered_by_the_checksum():
+    doc = bk.take_backup(FakeApi(_db()).select, OWNER, "proj", {"monthly_usd": 1})
+    assert bk.verify(doc) == []
+    doc["local_preferences"]["monthly_usd"] = 2
+    assert any("local_preferences" in p for p in bk.verify(doc))
+
+
+def test_version_2_backups_remain_readable():
+    doc = bk.take_backup(FakeApi(_db()).select, OWNER, "proj")
+    doc["format"] = "career-intelligence-backup-2"
+    del doc["local_preferences_sha256"]
+    assert bk.verify(doc) == []
+
+
+def test_restore_refuses_unexpected_column_names():
+    doc = bk.take_backup(FakeApi(_db()).select, OWNER, "proj")
+    for t in ("evaluations",):
+        doc["tables"][t][0]['x"; drop table public.jobs; --'] = 1
+        doc["manifest"][t]["sha256"] = bk._digest(doc["tables"][t])
+    with pytest.raises(bk.BackupError, match="unexpected column"):
+        bk.restore_sql(doc, "b.json")

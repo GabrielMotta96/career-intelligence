@@ -107,12 +107,12 @@ def _raise_for(resp: httpx.Response, what: str) -> None:
     raise cls(f"{what} failed (HTTP {resp.status_code}){detail}")
 
 
-def _total(content_range: str | None, fallback: int) -> int:
-    # PostgREST: "0-24/321" (or "*/0" when empty). Without a total, trust the page.
+def _total(content_range: str | None) -> int | None:
+    # PostgREST: "0-24/321" (or "*/0" when empty). None when no exact total was sent.
     try:
         return int((content_range or "").rsplit("/", 1)[1])
     except (IndexError, ValueError):
-        return fallback
+        return None
 
 
 def _send(http: httpx.Client, what: str, method: str, url: str, **kw) -> httpx.Response:
@@ -141,21 +141,29 @@ class RestClient:
 
     def select(self, table: str, columns: str, filters: dict[str, str], order: str) -> list[dict]:
         """All matching rows. Pages until the exact total is read, so a server row cap
-        smaller than PAGE_SIZE can never silently truncate the result."""
+        smaller than PAGE_SIZE can never silently truncate the result. A read that ends
+        short of the announced total is an error, never a quietly partial result; without
+        an announced total it pages until an empty page."""
         rows: list[dict] = []
         total: int | None = None
-        while total is None or len(rows) < total:
+        while True:
             params = {"select": columns, "order": order, "limit": str(PAGE_SIZE),
                       "offset": str(len(rows)), **filters}
             resp = _send(self._http, f"read {table}", "GET", f"/{table}", params=params,
                          headers={"Prefer": "count=exact"})
             page = resp.json()
+            if not isinstance(page, list):
+                raise SupabaseError(f"read {table} failed: unexpected response shape")
             if total is None:
-                total = _total(resp.headers.get("content-range"), len(page))
+                total = _total(resp.headers.get("content-range"))
             if not page:
-                break
+                if total is not None and len(rows) < total:
+                    raise SupabaseError(f"read {table} incomplete: {len(rows)} of {total} rows "
+                                        "(rows changed during the read or a page was lost)")
+                return rows
             rows.extend(page)
-        return rows
+            if total is not None and len(rows) >= total:
+                return rows
 
     def update(self, table: str, values: dict, filters: dict[str, str]) -> int:
         resp = _send(self._http, f"update {table}", "PATCH", f"/{table}", params=filters,

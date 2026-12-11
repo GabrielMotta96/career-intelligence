@@ -87,3 +87,19 @@ These tests used throwaway local PostgreSQL servers configured like Supabase (sa
 - the app works after the restore, and the next import continues the evaluation order.
 
 The real dev-project backup was also restored into an isolated local server: a backup of the restored copy has identical per-table SHA-256 values. Unit tests for these checks are in `tests/test_backup.py`.
+
+## Changes after the reliability review (2026-12-11)
+- **Format `career-intelligence-backup-3`:**
+  - adds a SHA-256 of the private preferences, verified like the tables;
+  - format 2 files can still be read and restored.
+- **Paging:** a Data API read that returns fewer rows than the reported total now fails, instead of producing a short backup. Without a reported total, reading continues until an empty page.
+- **Restore:**
+  - takes the same per-owner import lock, so no import can run in the middle of a restore;
+  - generated ids (`evaluations.seq`, `ingestion_audit.id`) are re-issued by the target database, in the original order. This avoids sequence collisions with existing rows, and the order is preserved.
+  - Column names are validated before they are written into SQL.
+- **Integrity is not authenticity:** a checksum detects corruption, not deliberate tampering by someone who can also rewrite the `.sha256` file.
+  - Backup files are **not encrypted.** Keep them on an encrypted disk (BitLocker), outside synced folders such as OneDrive, and never in Git.
+- **Watermark:** sound for single-owner use, but not a hard guarantee.
+  - Migration 6 adds `ci_state_snapshot`, which reads everything in one SQL statement (one consistent snapshot).
+  - A future backup version can use it once the migration is approved.
+- **Tested 2026-12-11:** the end-to-end harness passed again, including a restore next to another owner's rows, and the real dev backup restored into an isolated server.

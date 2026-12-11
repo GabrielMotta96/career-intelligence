@@ -13,10 +13,12 @@
 --   * The existing writer moves, unchanged, to ci_private.ingest_apply_core. That schema is
 --     not exposed by the Data API, so the check below cannot be bypassed through it.
 --   * A new public.ingest_apply (same name, arguments and result) first takes a per-owner
---     transaction lock (imports for one owner run one at a time), then, when the payload
---     says which state it was computed from ("base_runs" = number of runs it saw), refuses
---     it if another import committed in between: error 40001 "stale state". The importer
---     then re-reads and recomputes (scripts/import_batch.py and the Edge Function do this).
+--     transaction lock (imports for one owner run one at a time), then REQUIRES the payload
+--     to say which state it was computed from ("base_runs" = number of runs it saw; a
+--     payload without it is refused, so the check cannot be skipped by omitting it), and
+--     refuses it if another import committed in between: error 40001 "stale state". The
+--     importer then re-reads and recomputes (scripts/import_batch.py and the Edge Function
+--     do this). Runs are never deleted (no delete grant, immutable), so the count only grows.
 --   * Grants are unchanged in effect: only service_role may call ingest_apply.
 -- Changes no data. Rollback: see docs/COWORK_INTEGRATION_PLAN.md (Rollback).
 -- ============================================================================
@@ -46,18 +48,21 @@ begin
   end if;
   -- One import at a time per owner; released automatically at commit or rollback.
   perform pg_advisory_xact_lock(hashtextextended('career-intelligence:ingest:' || p_owner::text, 0));
-  if jsonb_typeof(p_payload) = 'object' and p_payload ? 'base_runs' then
-    if jsonb_typeof(p_payload -> 'base_runs') is distinct from 'number' then
-      raise exception 'ingest_apply: base_runs must be a number' using errcode = '22023';
-    end if;
-    v_seen := (p_payload ->> 'base_runs')::bigint;
-    select count(*) into v_now from public.automation_runs where owner_id = p_owner;
-    if v_now <> v_seen then
-      raise exception 'ingest_apply: stale state (computed from % runs, % saved now); reload and retry',
-        v_seen, v_now using errcode = '40001';
-    end if;
-    p_payload := p_payload - 'base_runs';
+  if jsonb_typeof(p_payload) is distinct from 'object' or not (p_payload ? 'base_runs') then
+    raise exception 'ingest_apply: base_runs is required (the state the changes were computed from)'
+      using errcode = '22023';
   end if;
+  if jsonb_typeof(p_payload -> 'base_runs') is distinct from 'number'
+     or (p_payload ->> 'base_runs') !~ '^[0-9]{1,15}$' then
+    raise exception 'ingest_apply: base_runs must be a non-negative integer' using errcode = '22023';
+  end if;
+  v_seen := (p_payload ->> 'base_runs')::bigint;
+  select count(*) into v_now from public.automation_runs where owner_id = p_owner;
+  if v_now <> v_seen then
+    raise exception 'ingest_apply: stale state (computed from % runs, % saved now); reload and retry',
+      v_seen, v_now using errcode = '40001';
+  end if;
+  p_payload := p_payload - 'base_runs';
   return ci_private.ingest_apply_core(p_owner, p_payload);
 end $$;
 

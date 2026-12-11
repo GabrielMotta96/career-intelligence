@@ -374,3 +374,38 @@ def test_signed_in_load_failure_shows_error_not_crash(supabase_mode, monkeypatch
 
 
 # ---------------------------------------------------------------- backup
+
+
+# ---- pagination safety (backup review 2026-12-11) ----------------------------------------
+def _paged(pages, header):
+    import httpx
+
+    from career_intel.supabase_client import RestClient
+
+    calls = iter(pages)
+
+    def handler(request):
+        body = next(calls)
+        return httpx.Response(200, json=body, headers={"content-range": header} if header else {})
+
+    return RestClient("https://x.invalid", "k", transport=httpx.MockTransport(handler))
+
+
+def test_select_refuses_a_read_that_ends_short_of_the_total():
+    import pytest
+
+    from career_intel.supabase_client import SupabaseError
+
+    client = _paged([[{"id": 1}], []], "0-0/3")
+    with pytest.raises(SupabaseError, match="incomplete"):
+        client.select("jobs", "*", {}, "id.asc")
+
+
+def test_select_without_a_total_pages_until_empty():
+    client = _paged([[{"id": 1}], [{"id": 2}], []], None)
+    assert [r["id"] for r in client.select("jobs", "*", {}, "id.asc")] == [1, 2]
+
+
+def test_select_stops_at_the_total():
+    client = _paged([[{"id": 1}, {"id": 2}]], "0-1/2")
+    assert len(client.select("jobs", "*", {}, "id.asc")) == 2

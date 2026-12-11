@@ -102,3 +102,13 @@ Each milestone requires a working demo, tests, updated README, limitations and e
   - **Redacted remote profile:** drafted privately; new open profile items 15–22.
   - **Plan:** `docs/COWORK_INTEGRATION_PLAN.md`. Recommendation: option B (Edge Function MCP, TypeScript), behind the conformance gate.
   - Open owner decisions listed there.
+
+- **2026-12-11, option B built (local only; nothing deployed, applied, uploaded or scheduled):**
+  - **TypeScript engine:** a port of the Python rules for the Edge Function, with exact decimals and exact ports of Python's JSON, URL and Unicode behaviour.
+  - **Connector:** `ci-connector`, a restricted MCP server with 3 tools.
+  - **Migrations:** migration 6 `20261211100000_connector.sql` with rollback. Migration 5 now **requires** `base_runs`.
+  - **Approved rules implemented:** newest verified sighting wins (also inside one batch); nationality never affects the score; strictly above 90; languages limited to en, pt and es. The production pay target comes only from the approved private configuration, never from the public example.
+  - **Independent security and QA reviews:** about 9,700 differential ingest calls and 45,800 function cases. Every confirmed finding was fixed in both engines, with regression tests and conformance cases. List: `docs/COWORK_INTEGRATION_PLAN.md` section 15.
+  - **Backups:** format 3 (preferences checksum); a paging guard; restore under the import lock; identifiers re-issued in order.
+  - **Tests:** Python 268; TypeScript 116 (conformance 92, connector 23, real-SQL integration 13 steps); SQL 16/24/8/16; rollback verified. Measured CPU: about 70 ms per 30-job import into 5,000 jobs.
+  - **Next:** owner approvals at the deployment checkpoint (`docs/DEPLOYMENT_CHECKPOINT.md`).

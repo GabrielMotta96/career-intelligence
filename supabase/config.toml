@@ -1,0 +1,6 @@
+# Supabase CLI configuration for the Edge Function (used only by `supabase functions deploy`).
+# The connector authenticates callers itself (bearer token checked against a stored SHA-256),
+# because Claude sends a static header, not a Supabase user JWT. Every other request is refused.
+[functions.ci-connector]
+verify_jwt = false
+import_map = "./functions/deno.json"

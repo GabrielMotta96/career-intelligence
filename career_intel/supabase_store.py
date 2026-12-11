@@ -19,6 +19,7 @@ from collections.abc import Callable
 from .config import Config
 from .ingest import IngestResult, ingest_batch
 from .repository import STAGES, Repository
+from .scoring import num_text
 from .supabase_client import SupabaseError
 
 Select = Callable[[str, str, dict, str], list[dict]]
@@ -161,6 +162,8 @@ def _load_state_once(select: Select, owner_id: str) -> dict:
 # ---------------------------------------------------------------- state diff -> payload
 _RUN_FIELDS = ("fingerprint", "schema_version", "profile_version", "rubric_version",
                "started_at", "finished_at", "status", "discovered_count", "agent_errors")
+# Sent as canonical text (num_text), so both engines write the same digits to the database.
+_NUMERIC_FIELDS = ("overall_score", "reported_score", "pay_monthly_usd_min", "pay_monthly_usd_max")
 _EVAL_FIELDS = ("job_id", "profile_version", "rubric_version", "config_version", "overall_score",
                 "reported_score", "decision", "reported_decision", "reasons", "server_overrides",
                 "gates", "gate_status", "scores", "unknown_dimensions",
@@ -232,14 +235,15 @@ def build_payload(before: dict, after: dict) -> dict | None:
         "run": run,
         "sources": sources,
         "jobs": jobs,
-        "evaluations": [{k: e[k] for k in _EVAL_FIELDS} for e in evaluations],
+        "evaluations": [{k: num_text(e[k]) if k in _NUMERIC_FIELDS else e[k] for k in _EVAL_FIELDS}
+                        for e in evaluations],
         "job_sources": [{"job_id": s["job_id"], "source_name": s["name"], "listing_url": s["url"],
                          "discovered_at": s["discovered_at"]} for s in job_sources],
         "source_checks": checks,
         "applications": applications,
         "quarantine": [{"item": q["item"], "reasons": q["reasons"],
                         "server_decision": q["server_decision"],
-                        "server_score": q["server_score"]} for q in quarantine],
+                        "server_score": num_text(q["server_score"])} for q in quarantine],
         "audit": audit,
     }
     if run is None and not any(v for k, v in payload.items() if k != "run"):

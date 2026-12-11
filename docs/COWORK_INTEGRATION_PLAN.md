@@ -2,6 +2,8 @@
 
 Status: **PROPOSED, 2026-12-10.** Nothing in this plan has been deployed, applied to the live database or connected. Each step marked **[approval]** needs the owner's explicit approval first.
 
+**Update 2026-12-11:** option B was approved and is now **built and tested locally**, still not deployed. Section 15 lists what changed from this plan. The exact deployment steps, costs, rollback and acceptance test are in `docs/DEPLOYMENT_CHECKPOINT.md`.
+
 **Goal:** a Claude Cowork scheduled task discovers and evaluates jobs and stores them in Supabase, with the owner's computer switched off. The owner reviews results in the dashboard.
 
 ## 1. Option B vs option C
@@ -56,7 +58,7 @@ Postgres (RLS)  ◄── Streamlit dashboard (publishable key + owner sign-in)
 |---|---|---|---|
 | `get_config` | none | Approved preferences (weights, threshold, gates, languages, pay target), the approved redacted profile, schema version 1.1, rubric version | Read-only. It never returns rows, contact data or any key. |
 | `lookup_job` | `original_url` or `{ats_provider, ats_id, company}` | `{found, title, company, latest_decision, availability, last_seen_at}` | Read-only, for one posting at a time: no listing, no search, no application stages or notes. |
-| `ingest_batch` | One batch (schema 1.1), at most 1 MB and 100 jobs | `{run_id, status, accepted, new_jobs, duplicates, rejected, quarantined, errors[]}` | The server re-validates, re-scores and dedups. It is idempotent by `run_id`, and an exact replay is a no-op. |
+| `ingest_batch` | One batch (schema 1.1), at most 1 MB and 100 jobs *(as built: 2,000,000 bytes and 50 jobs, the schema's limit)* | `{run_id, status, accepted, new_jobs, duplicates, rejected, quarantined, errors[]}` | The server re-validates, re-scores and dedups. It is idempotent by `run_id`, and an exact replay is a no-op. |
 
 **Cowork never receives** the secret or service-role key, SQL access, delete or schema rights, other people's data, application notes or stages, the resume or contact details.
 
@@ -64,7 +66,8 @@ Postgres (RLS)  ◄── Streamlit dashboard (publishable key + owner sign-in)
 **Recommended: a dedicated, revocable connector token**, using the custom connector's "API key" sign-in sent as `Authorization: Bearer`.
 - The token is 256 bits of random data, generated on this computer and shown once: you paste it into the Claude connector settings and nowhere else.
 - Only its SHA-256 hash is stored, as the Edge Function secret `CONNECTOR_TOKEN_SHA256`. The function compares hashes in constant time.
-- **Revoke:** change or remove the secret. The token stops working immediately, with no redeploy. **Rotate:** generate a new token and update both places.
+- **Revoke:** change or remove the secret. ~~The token stops working immediately, with no redeploy.~~ *Correction (security review, 2026-12-11): secrets are read when an instance starts, so **redeploy** after changing one. For an immediate cut, delete the connector's dedicated Supabase secret key.* **Rotate:** generate a new token and update both places.
+- *Verified 2026-12-11 in Anthropic's documentation: custom connectors support a static API key / bearer token, sent over Streamable HTTP.*
 - The function runs with `verify_jwt = false`, because it does its own token check. That is the documented pattern for custom auth.
 - The owner id is a server secret (`CI_OWNER_USER_ID`). It is never taken from the request.
 
@@ -110,7 +113,7 @@ Better suited to several users; more setup and more to get wrong for one owner. 
 | Migration | Content | State |
 |---|---|---|
 | `20261211090000_ingest_serialization.sql` | Moves the writer to the private schema `ci_private` (not exposed by the API). A new `ingest_apply` takes a per-owner lock and refuses stale imports (40001). | **Written and tested locally:** 6 SQL checks, plus a race reproduced without it and fixed with it, plus 3 parallel importers. **Not applied.** |
-| `2026121110xxxx_connector.sql` (to write) | `search_preferences`: add `profile_text` and an approval stamp; read-only grant to `service_role`. A new append-only table `connector_calls` (tool, time, outcome, run_key, size; RLS; no update or delete). | Planned |
+| `2026121110xxxx_connector.sql` (to write) | `search_preferences`: add `profile_text` and an approval stamp; read-only grant to `service_role`. A new append-only table `connector_calls` (tool, time, outcome, run_key, size; RLS; no update or delete). | Planned. *Written 2026-12-11 as `20261211100000_connector.sql`: see section 15.* |
 
 Every migration is applied only with approval, after a backup, first to the dev project, with its SQL test.
 
@@ -207,9 +210,48 @@ Every migration is applied only with approval, after a backup, first to the dev 
 ## 14. Remaining risks, limitations and owner decisions
 - **Engine drift (B):** contained by the conformance gate. Still a residual risk for cases the fixtures do not cover; add a case for each bug found.
 - **Older sightings:** a batch with an *older* sighting of a job, imported after a newer one, still updates that job's details and status. This is independent of concurrency. **Decision needed:** should the newest sighting always win (recommended)?
+  - **Resolved 2026-12-11.** The owner approved "newest verified sighting wins". It is implemented in both engines, including several sightings of one job inside the same batch.
 - **2 s CPU per request:** must be measured in stage 4. If it becomes tight, the fix is to load only the candidate jobs instead of all rows; failing that, fall back to option C.
+  - **Done 2026-12-11.** The connector now loads only the candidate jobs (`ci_ingest_context`). Measured locally at about 70 ms of CPU for a 30-job import into 5,000 stored jobs.
 - **Free-plan pause:** the docs do not define inactivity or what a pause does to functions. Monitor; Pro removes the risk.
 - **Cowork behaviour not fully documented:** timezone handling, missed runs, and whether tasks can read Project files (not needed: `get_config` provides everything).
 - **Connector access:** a custom connector is reachable from Anthropic's IP ranges over the public internet. Security rests on the token, the narrow tools and server-side checks.
 - **Backups:** made on this computer (manual or weekly). An automated cloud backup would need Pro or a new service: **decision**.
 - **The test users and their fictional rows** remain until the approved reset.
+
+## 15. Implementation status (2026-12-11)
+Built and tested locally; **not deployed.** Details and test results: `docs/DEPLOYMENT_CHECKPOINT.md`.
+
+**Differences from sections 3–13:**
+- **File layout:**
+  - `supabase/functions/_shared/engine/`: the TypeScript engine, with exact ports of the Python JSON, URL and Unicode behaviour;
+  - `supabase/functions/ci-connector/`: `app.ts` (tools, auth, limits) and `index.ts` (entry point);
+  - `supabase/functions/tests/`: conformance, connector and real-SQL integration tests.
+- **Limits:** a batch is at most 2,000,000 bytes and 50 jobs; a request at most 8 MB. Rate limits are per hour: `get_config` 60, `lookup_job` 600, `ingest_batch` 30.
+- **Database functions used by the connector:** `ci_get_config`, `ci_ingest_context`, `ci_lookup_job`, `ci_call_begin`, `ci_log_call` and `ingest_apply`. There is also `ci_state_snapshot`, a whole-owner consistent snapshot kept for backups.
+- **`search_preferences` access:** `service_role` gets **no** read grant. Only `ci_get_config` (security definer) can read the table, and only the latest approved row.
+- **State version is mandatory:** `ingest_apply` now refuses a payload without `base_runs`, so stale-state protection cannot be bypassed by leaving the field out.
+- **SQL tests:** serialization 8 (was 6); new connector suite 16.
+
+**Review findings fixed 2026-12-11 (each has regression tests):**
+- **Security review:**
+  - The CPU cost grew with the whole store.
+  - The rate limit could be exceeded by parallel calls.
+  - The call log could be written directly.
+  - A huge array crashed the parser.
+  - Database calls ignored the time left.
+  - A lost connection was reported as "nothing saved".
+  - Token revocation needed a redeploy (now documented).
+  - Lookup returned unbounded third-party text.
+  - JSON-RPC batch arrays were accepted.
+  - The Bearer scheme was case-sensitive.
+  - Valid batches with heavy escaping could exceed the request limit.
+- **QA differential review:**
+  - Timestamps before year 100 were misread.
+  - Unicode version differences between Python and the JavaScript engine.
+  - Labels such as "en-US, German" hid a required language.
+  - The newest sighting inside one batch was ignored.
+  - `ci_lookup_job` could describe a different job than the importer would merge into.
+  - A first sighting that was already expired got no `expired_at`, and a re-posted job kept it.
+  - Number text and reason text differed between the engines.
+  - Python crashed on very deeply nested JSON.

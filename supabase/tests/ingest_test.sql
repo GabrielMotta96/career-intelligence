@@ -80,7 +80,7 @@ begin
   execute 'set local role service_role';
 
   -- I1 a complete batch is saved
-  perform public.ingest_apply(ua, jsonb_build_object(
+  perform public.ingest_apply(ua, jsonb_build_object('base_runs', (select count(*) from public.automation_runs where owner_id = ua), 
     'run', run1,
     'sources', jsonb_build_array(jsonb_build_object('name', 'Board', 'source_type', 'board',
                'home_url', 'https://board.example.org', 'last_checked_at', '2026-12-05T00:10:00Z',
@@ -111,7 +111,7 @@ begin
 
   -- I2 one invalid row -> the WHOLE batch is refused (no run, no job saved)
   begin
-    perform public.ingest_apply(ua, jsonb_build_object(
+    perform public.ingest_apply(ua, jsonb_build_object('base_runs', (select count(*) from public.automation_runs where owner_id = ua), 
       'run', run1 || '{"run_key":"it-run-2","fingerprint":"f2"}',
       'jobs', jsonb_build_array(job || jsonb_build_object('id', gen_random_uuid(),
               'ats_key', 'greenhouse|2|acme', 'canonical_url', 'https://jobs.example.com/2')),
@@ -127,14 +127,14 @@ begin
 
   -- I3 the same run_key twice is refused
   begin
-    perform public.ingest_apply(ua, jsonb_build_object('run', run1));
+    perform public.ingest_apply(ua, jsonb_build_object('base_runs', (select count(*) from public.automation_runs where owner_id = ua), 'run', run1));
     raise exception 'FAIL I3: duplicate run_key accepted' using errcode = 'P0003';
   exception when unique_violation then ok := ok + 1;
   end;
 
   -- I4 batch rows without a run are refused
   begin
-    perform public.ingest_apply(ua, jsonb_build_object('evaluations', jsonb_build_array(ev)));
+    perform public.ingest_apply(ua, jsonb_build_object('base_runs', (select count(*) from public.automation_runs where owner_id = ua), 'evaluations', jsonb_build_array(ev)));
     raise exception 'FAIL I4: evaluation without a run accepted' using errcode = 'P0003';
   exception when invalid_parameter_value then ok := ok + 1;
   end;
@@ -144,7 +144,7 @@ begin
   update public.applications set stage = 'Applied', stage_set_manually = true
    where owner_id = ua and job_id = ja;
   execute 'set local role service_role';
-  perform public.ingest_apply(ua, jsonb_build_object('applications', jsonb_build_array(
+  perform public.ingest_apply(ua, jsonb_build_object('base_runs', (select count(*) from public.automation_runs where owner_id = ua), 'applications', jsonb_build_array(
     jsonb_build_object('job_id', ja, 'stage', 'Archived', 'is_new', false,
                        'history', '[{"stage":"Archived"}]'::jsonb))));
   select stage into s from public.applications where owner_id = ua and job_id = ja;
@@ -159,7 +159,7 @@ begin
   update public.applications set stage = 'New', stage_set_manually = false
    where owner_id = ua and job_id = ja;
   execute 'set local role service_role';
-  perform public.ingest_apply(ua, jsonb_build_object('applications', jsonb_build_array(
+  perform public.ingest_apply(ua, jsonb_build_object('base_runs', (select count(*) from public.automation_runs where owner_id = ua), 'applications', jsonb_build_array(
     jsonb_build_object('job_id', ja, 'stage', 'Archived', 'is_new', false,
                        'history', '[{"stage":"Archived"}]'::jsonb))));
   select stage into s from public.applications where owner_id = ua and job_id = ja;
@@ -174,7 +174,7 @@ begin
   execute 'reset role';
   update public.jobs set favorite = true where id = ja;
   execute 'set local role service_role';
-  perform public.ingest_apply(ua, jsonb_build_object('jobs', jsonb_build_array(
+  perform public.ingest_apply(ua, jsonb_build_object('base_runs', (select count(*) from public.automation_runs where owner_id = ua), 'jobs', jsonb_build_array(
     job || '{"last_seen_at":"2026-12-02T00:00:00Z","title":"Head of SEO (updated)"}')));
   select favorite, last_seen_at, title = 'Head of SEO (updated)' into b, ts, s
     from public.jobs where id = ja;
@@ -185,7 +185,7 @@ begin
 
   -- I8 a job id that belongs to another owner is never touched
   begin
-    perform public.ingest_apply(ub, jsonb_build_object('jobs', jsonb_build_array(job)));
+    perform public.ingest_apply(ub, jsonb_build_object('base_runs', (select count(*) from public.automation_runs where owner_id = ub), 'jobs', jsonb_build_array(job)));
     raise exception 'FAIL I8: another owner''s job id accepted' using errcode = 'P0003';
   exception when unique_violation then ok := ok + 1;
   end;
