@@ -136,3 +136,12 @@ It changes no existing data.
 4. Run `ingest_test.sql`, `access_test.sql` and `ingest_serialization_test.sql` again. Expected: 16, 24 and 8.
 
 **To undo it**, first stop and remove the `ci-connector` function. Then run `supabase/rollback/20261211100000_connector.down.sql`, which drops the call log and the profile columns, so take a backup first. Full deployment order: `docs/DEPLOYMENT_CHECKPOINT.md`.
+
+## 12. Write-privilege hardening (migration 7; only after the owner approves; after section 11)
+Migration `20261211110000_service_role_write_hardening.sql` removes every direct write right of `service_role` (any secret key, including the connector's) on the 10 Career Intelligence tables. It keeps SELECT, which backups and the loader need. Imports still work: `ingest_apply` and its internal core now run as their owner (`SECURITY DEFINER`, empty `search_path`). The internal core can no longer be called directly by any API role. No data changes; no app change needed.
+1. Take a backup and verify it.
+2. SQL Editor → paste the whole migration → **Run**. Expected: "Success. No rows returned". If it stops with "apply as the table owner", nothing changed: run it from the SQL Editor (role `postgres`).
+3. Run `supabase/tests/privilege_test.sql`. Expected: `ERROR: ALL 10 PRIVILEGE TESTS PASSED - this error is expected...`
+4. Run `ingest_test.sql`, `access_test.sql`, `ingest_serialization_test.sql` and `connector_test.sql` again. Expected: 16, 24, 8 and 16. (`ingest_test.sql` accepts both privilege models since 2026-12-11.)
+
+**To undo it**, run `supabase/rollback/20261211110000_service_role_write_hardening.down.sql`. It restores the earlier grants and function modes exactly (tested locally: down then up gives the same state).

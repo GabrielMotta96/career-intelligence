@@ -112,3 +112,4 @@ Each milestone requires a working demo, tests, updated README, limitations and e
   - **Backups:** format 3 (preferences checksum); a paging guard; restore under the import lock; identifiers re-issued in order.
   - **Tests:** Python 268; TypeScript 116 (conformance 92, connector 23, real-SQL integration 13 steps); SQL 16/24/8/16; rollback verified. Measured CPU: about 70 ms per 30-job import into 5,000 jobs.
   - **Next:** owner approvals at the deployment checkpoint (`docs/DEPLOYMENT_CHECKPOINT.md`).
+- **2026-12-11 — migration 7 (write-privilege hardening), local only:** `service_role` becomes SELECT-only on the 10 tables; imports run through the `SECURITY DEFINER` `ingest_apply`. SQL 10/16/24/8/16, integration 13 steps, backup e2e and rollback verified locally. Not applied live (`supabase/APPLY.md` section 12).

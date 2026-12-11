@@ -2,6 +2,25 @@
 
 Status, 2026-12-11: **built and tested locally. Nothing is deployed.** No migration has been applied to the live database, no Edge Function exists, no connector or schedule was created, and no private profile was uploaded. Each step marked **[approval]** waits for the owner's explicit approval.
 
+## Progress log
+- **2026-12-11, owner approved** publishing `main`, a fresh backup, and applying + live-testing migrations 5 and 6 on the dev project (no function deploy, profile upload, connector or schedule).
+  - `main` published to GitHub at `d1eb3a3` (pre-push check: no private paths, privacy scan clean; `private-history` not pushed).
+  - Fresh backup `supabase-<project-ref>-20261211-132239.json` written and verified twice (SHA-256), with private preferences. Owner rows: 2 runs, 18 jobs, 21 evaluations, 1 quarantined.
+  - Baseline, all owners (read-only exact counts): automation_runs 8, jobs 53, sources 11, evaluations 78, source_checks 12, job_sources 61, applications 53, application_stage_history 55, quarantine 4, ingestion_audit 12.
+  - Live state confirmed read-only: no connector functions or tables yet.
+  - **Migrations 5 and 6 applied by the owner** in the SQL Editor (dev project). Live SQL suites: serialization 8/8, ingest 16/16, access 24/24, connector 16/16.
+  - **Read-only verification afterwards (Claude Code):**
+    - all 6 connector functions are exposed, plus `ingest_apply` and the `connector_calls` table;
+    - row counts for all owners are identical to the baseline;
+    - a second backup (`…-20261211-134537.json`, verified) has the **same per-table SHA-256 as the pre-migration backup for all 10 tables**, so the owner's records are unchanged in content, not only in number.
+  - **Not content-verified:** the fictional test users' rows (counts only) and `search_preferences` (unreadable by the secret key by design). Migration 6 only added nullable columns to it, plus `created_at`, which is filled with the time of the migration.
+  - **Next:** migration 7 (write privileges; section 3), then the Edge Function deployment (section 4, step 4 onwards). Both need approval.
+- **2026-12-11, migration 7 written and tested locally only (NOT applied to the live project).** Owner approved the local implementation, rollback, tests, docs and a local commit; not the live apply, deployment, profile upload, connector or schedule, nor a push.
+  - Local results (pgserver, all 7 migrations): privilege 10/10, ingest 16/16, access 24/24, serialization 8/8, connector 16/16; connector real-SQL integration 13/13 steps (definer path, concurrent imports, replay); backup/restore end-to-end all checks passed.
+  - Negative control: `privilege_test.sql` fails without migration 7. Rollback: down restores table and schema ACLs and function modes exactly; up again gives the same state.
+  - `ingest_test.sql` I0 now accepts either privilege model (direct grants, or the definer import function); its over-privilege check is unchanged.
+  - **Next:** owner applies migration 7 (`supabase/APPLY.md` section 12), then the Edge Function deployment. Both need approval.
+
 This document records what was built and how it was tested. It also gives the exact steps to deploy it, the costs, how to undo it, and the mandatory computer-off acceptance test. `docs/COWORK_INTEGRATION_PLAN.md` explains why it was built this way.
 
 ## 1. What is implemented
@@ -75,7 +94,7 @@ This document records what was built and how it was tested. It also gives the ex
 - An import now reads only the jobs that the batch can match, not the whole store.
 - With 5,000 stored jobs, a 30-job import used about 70 ms of CPU, against the 2 s limit. Before this change, 2,000 stored jobs already took 6.7 s.
 
-## 3. Proposed migrations (not applied)
+## 3. Migrations (5 and 6 applied to the dev project 2026-12-11; 7 written, not applied)
 1. **`20261211090000_ingest_serialization.sql`**
    - Imports for one owner run one at a time.
    - Every import must state the run count it was computed from (`base_runs`). An import without it, or computed from older data, is refused and recomputed.
@@ -86,9 +105,20 @@ This document records what was built and how it was tested. It also gives the ex
    - Adds the `connector_calls` table.
    - Changes no existing data.
 
+3. **`20261211110000_service_role_write_hardening.sql`** (written and tested locally 2026-12-11; apply steps in `supabase/APPLY.md` section 12)
+   - `ingest_apply` and `ci_private.ingest_apply_core` become `SECURITY DEFINER` with `search_path = ''`; only `service_role` may execute `ingest_apply`; no API role may execute the core or use schema `ci_private`.
+   - `service_role` loses INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES and TRIGGER on the 10 tables and keeps SELECT. The connector's own writes (`connector_calls`) were already definer-only in migration 6.
+   - A guard refuses to apply unless run as the table owner. No data or app change.
+
+**Privilege review (2026-12-11) — the reasoning behind migration 7 (as originally proposed):**
+- Today `service_role` (any secret key, including the connector's) has direct SELECT on every table, INSERT on all, and UPDATE on `jobs`, `sources`, `applications`, for **all owners**, through the Data API. It needs the write rights only because `ingest_apply` runs as security invoker.
+- **Minimum fix:** make `ci_private.ingest_apply_core` (and the connector functions that write) `SECURITY DEFINER` with `search_path = ''`, then **revoke INSERT and UPDATE on all Career Intelligence tables from `service_role`**, keeping SELECT (backups and the loader need it). Effect: a bug or misuse of the key can no longer forge, alter or cross-owner-write rows; every write goes through the validated, owner-filtered, locked function. No code change needed (the app and connector already write only through RPC).
+- Verify with the existing SQL suites plus a new check that `service_role` direct inserts/updates are refused; rollback = re-grant.
+- **Residual, documented:** Supabase injects its own service keys and database URL into every Edge Function, so a compromised dependency could still bypass this. Mitigation: pinned `deno.lock`, few dependencies, dedicated revocable key. A dedicated database role for the connector (direct connection or custom-role JWT) remains a later improvement and needs current Supabase docs checked first.
+
 **Future (recommended, not written):**
-- **Least privilege beyond the code.** The Supabase secret key maps to `service_role`, which can still read and write the tables directly through the Data API. Only the function's code limits it to the 6 functions.
-  - A later migration should run these functions as a dedicated database role, and remove `service_role`'s direct table rights.
+- **Least privilege beyond the code.** The Supabase secret key maps to `service_role`. After migration 7 it can no longer write tables directly, but it can still **read every owner's rows** through the Data API; only the function's code limits it to the 6 functions.
+  - A later migration could run the connector as a dedicated database role with no direct table rights.
   - This must be coordinated with the backup tool, which reads tables with that key.
 - **Backup through `ci_state_snapshot`.** This takes a backup in one transaction, instead of re-reading until the data stops changing.
 
@@ -104,6 +134,8 @@ Commands run in PowerShell from the project folder. Nothing below contains a sec
    - Expected: "ALL 8 SERIALIZATION TESTS PASSED", then 16 and 24.
 3. **Apply migration 6.** Paste and run `supabase/migrations/20261211100000_connector.sql`, then run `supabase/tests/connector_test.sql`.
    - Expected: "ALL 16 CONNECTOR TESTS PASSED".
+3b. **Apply migration 7.** Follow `supabase/APPLY.md` section 12.
+   - Expected: "ALL 10 PRIVILEGE TESTS PASSED", then 16, 24, 8 and 16.
 4. **Create a dedicated secret key** so the connector can be cut off without affecting anything else.
    - In Supabase → Project Settings → API Keys → Secret keys → create a new key named `ci-connector`.
    - Do not reuse the backup or dashboard key.
@@ -163,6 +195,7 @@ Commands run in PowerShell from the project folder. Nothing below contains a sec
    ```
    npx supabase functions delete ci-connector
    ```
+3b. **Undo migration 7:** `supabase/rollback/20261211110000_service_role_write_hardening.down.sql` (restores the earlier grants; no data change).
 4. **Undo migration 6:** `supabase/rollback/20261211100000_connector.down.sql`. This also drops the call log and the uploaded profile text, so take a backup first.
 5. **Undo migration 5:** `supabase/rollback/20261211090000_ingest_serialization.down.sql`.
 6. **Data:** imports only add rows, and each run is tagged with its own `run_id`. A full return to an earlier state means restoring a verified backup (`docs/BACKUP_AND_RECOVERY.md`). That needs an approved reset first.
@@ -195,7 +228,7 @@ Commands run in PowerShell from the project folder. Nothing below contains a sec
   - Stored reasons, overrides and numbers match exactly.
 - **Evidence is not verified.** The server checks that the scores are consistent, not that a posting, a salary or a qualification is genuine. The owner reviews the evidence before applying.
 - **Schema errors can repeat rejected values** to Cowork. This is a prompt-injection channel, mitigated by the untrusted-text note.
-- **`service_role` still has table rights:** see the "Future" item in section 3.
+- **`service_role` keeps SELECT on all owners' rows** after migration 7 (backups need it). Supabase also injects its own service keys and database URL into every Edge Function, so a compromised dependency could bypass the database-level limits. Mitigation: pinned `deno.lock`, few dependencies, dedicated revocable key; a dedicated database role is a later improvement (section 3, "Future").
 - **Revoking the token by changing a secret needs a redeploy.** Deleting the dedicated secret key is immediate.
 - **Not verified before deployment:**
   - whether Claude's connector requests carry an `Origin` header (step 9 explains what to do);

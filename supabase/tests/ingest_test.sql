@@ -55,12 +55,16 @@ begin
     'status', 'success', 'discovered_count', 1, 'accepted', 1, 'new_jobs', 1, 'duplicates', 0,
     'rejected', 0, 'quarantined', 1, 'agent_errors', '[]'::jsonb, 'item_errors', '[]'::jsonb);
 
-  -- I0 the secret key's role has exactly the privileges the import needs
-  if not (has_table_privilege('service_role', 'public.automation_runs', 'INSERT')
-          and has_table_privilege('service_role', 'public.jobs', 'SELECT')
-          and has_table_privilege('service_role', 'public.jobs', 'UPDATE')
-          and has_table_privilege('service_role', 'public.evaluations', 'INSERT')
-          and has_table_privilege('service_role', 'public.ingestion_audit', 'INSERT')) then
+  -- I0 the secret key's role has exactly the privileges the import needs: read access plus
+  -- either direct write grants (migrations 3-6) or, after migration 7, only the import
+  -- function, which then writes with its owner's rights (security definer).
+  if not (has_table_privilege('service_role', 'public.jobs', 'SELECT')
+          and has_function_privilege('service_role', 'public.ingest_apply(uuid, jsonb)', 'EXECUTE')
+          and ((has_table_privilege('service_role', 'public.automation_runs', 'INSERT')
+                and has_table_privilege('service_role', 'public.jobs', 'UPDATE')
+                and has_table_privilege('service_role', 'public.evaluations', 'INSERT')
+                and has_table_privilege('service_role', 'public.ingestion_audit', 'INSERT'))
+               or (select prosecdef from pg_proc where oid = 'public.ingest_apply(uuid, jsonb)'::regprocedure))) then
     raise exception 'FAIL I0: service_role is missing privileges - apply 20261210190000_service_role_grants.sql'
       using errcode = 'P0003';
   end if;
