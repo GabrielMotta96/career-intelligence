@@ -27,6 +27,13 @@ Status, 2026-12-11: **built and tested locally. Nothing is deployed.** No migrat
   - Migrations 5 and 6 active: all 6 connector functions, `ingest_apply` and `connector_calls` exposed.
   - Migration 7 not applied: a `service_role` update matching no row was still accepted (no data changed).
   - **Next:** owner runs `supabase/APPLY.md` section 12 in the SQL Editor.
+- **2026-12-11, migration 7 applied by the owner** in the SQL Editor (dev project). Live SQL suites: privilege 10/10, ingest 16/16, access 24/24, serialization 8/8, connector 16/16 (74).
+  - **Read-only verification afterwards (Claude Code):**
+    - the secret key's update and delete requests matching no row are refused (42501) on all 10 tables; reads still work;
+    - `ingest_apply` is still callable by the secret key and still validates (a call without `base_runs`, for a non-existent owner, was refused with 22023 before writing);
+    - row counts unchanged; a new backup (`…-20261211-141259.json`, verified) has the same per-table SHA-256 as the pre-migration backup for all 10 tables.
+  - Direct inserts were not probed live (a probe would write if it succeeded); the live privilege suite covers them.
+  - **Next:** Edge Function deployment (section 4, step 4 onwards). Needs approval.
 
 This document records what was built and how it was tested. It also gives the exact steps to deploy it, the costs, how to undo it, and the mandatory computer-off acceptance test. `docs/COWORK_INTEGRATION_PLAN.md` explains why it was built this way.
 
@@ -101,7 +108,7 @@ This document records what was built and how it was tested. It also gives the ex
 - An import now reads only the jobs that the batch can match, not the whole store.
 - With 5,000 stored jobs, a 30-job import used about 70 ms of CPU, against the 2 s limit. Before this change, 2,000 stored jobs already took 6.7 s.
 
-## 3. Migrations (5 and 6 applied to the dev project 2026-12-11; 7 written, not applied)
+## 3. Migrations (5, 6 and 7 applied to the dev project 2026-12-11)
 1. **`20261211090000_ingest_serialization.sql`**
    - Imports for one owner run one at a time.
    - Every import must state the run count it was computed from (`base_runs`). An import without it, or computed from older data, is refused and recomputed.
@@ -112,7 +119,7 @@ This document records what was built and how it was tested. It also gives the ex
    - Adds the `connector_calls` table.
    - Changes no existing data.
 
-3. **`20261211110000_service_role_write_hardening.sql`** (written and tested locally 2026-12-11; apply steps in `supabase/APPLY.md` section 12)
+3. **`20261211110000_service_role_write_hardening.sql`** (applied and verified on the dev project 2026-12-11; apply steps in `supabase/APPLY.md` section 12)
    - `ingest_apply` and `ci_private.ingest_apply_core` become `SECURITY DEFINER` with `search_path = ''`; only `service_role` may execute `ingest_apply`; no API role may execute the core or use schema `ci_private`.
    - `service_role` loses INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES and TRIGGER on the 10 tables and keeps SELECT. The connector's own writes (`connector_calls`) were already definer-only in migration 6.
    - A guard refuses to apply unless run as the table owner. No data or app change.
