@@ -1,6 +1,6 @@
 # Deployment checkpoint: Cowork connector (Option B)
 
-Status, 2026-12-11: **built and tested locally. Nothing is deployed.** No migration has been applied to the live database, no Edge Function exists, no connector or schedule was created, and no private profile was uploaded. Each step marked **[approval]** waits for the owner's explicit approval.
+Status, 2026-12-11 (latest): **migrations 5–7 applied and the `ci-connector` Edge Function deployed to the dev project, live-tested against a fictional test owner only** (progress log below). No Cowork connector or schedule was created, and no private profile was uploaded. Each step marked **[approval]** waits for the owner's explicit approval.
 
 ## Progress log
 - **2026-12-11, owner approved** publishing `main`, a fresh backup, and applying + live-testing migrations 5 and 6 on the dev project (no function deploy, profile upload, connector or schedule).
@@ -34,6 +34,34 @@ Status, 2026-12-11: **built and tested locally. Nothing is deployed.** No migrat
     - row counts unchanged; a new backup (`…-20261211-141259.json`, verified) has the same per-table SHA-256 as the pre-migration backup for all 10 tables.
   - Direct inserts were not probed live (a probe would write if it succeeded); the live privilege suite covers them.
   - **Next:** Edge Function deployment (section 4, step 4 onwards). Needs approval.
+- **2026-12-11, connector deployment approved** (dedicated key, token, secrets, deploy, live tests with fictional data and a throwaway test owner; no real profile, Cowork connector or schedule).
+  - `main` published at `70f3a7a`. Migration 7 still active (read-only probe).
+  - **Docs re-checked (2026-12-11):**
+    - Claude custom connectors accept a static API key sent as `Authorization: Bearer` (`static_headers`, all plans), over Streamable HTTP, from Anthropic's cloud on port 443; tokens must never be in the URL.
+    - Supabase: MCP functions need `verify_jwt = false` (already set); secret names must not start with `SUPABASE_` (ours do not); the docs say secrets are read without a redeploy (to confirm live).
+    - The design needs no change.
+  - Prepared locally, git-ignored: the connector token and the test owners' ids (`supabase/.env.connector-token`), the secrets file (`supabase/.env.connector`, key still empty), and a fictional approved configuration for the test owner (`backups/test_owner_config.sql`, version `fictional-test-1`).
+  - **Waiting on the owner:** Node.js, the `ci-connector` secret key, the test-owner configuration, `supabase login`.
+- **2026-12-11, `ci-connector` deployed to the dev project and live-tested (fictional test owner A only).** Owner completed the preparation (Node 26, Supabase CLI 3.6.0 via `npx`, dedicated `ci-connector` key, test config `fictional-test-1` registered, `supabase login`).
+  - **Pre-checks (local, no secret printed):** token SHA-256 matches the stored hash; `CI_OWNER_USER_ID` is test owner A (not B, not the real owner); the key is a dedicated `sb_secret_` key.
+  - **Pre-deploy backup** `…-20261211-161416.json` verified; its per-table SHA-256 is identical to the 14:12 backup for all 10 tables.
+  - **Deploy:** `secrets set --env-file supabase\.env.connector --project-ref <ref> --yes` (3 secrets), then `functions deploy ci-connector --project-ref <ref> --use-api --yes` (no Docker). Function `ACTIVE`, version 1, `verify_jwt = false`.
+    - CLI 3.6 notes: in agent mode, remote changes need `--yes`; `--project-ref` is deprecated in favour of `--remote=<ref>`; the CLI labels the dev project's environment "production".
+  - **Live acceptance (Streamable HTTP client, not MCP Inspector).** PASS:
+    - no token → 401; wrong token → 401 (audited once as `auth:denied`);
+    - unlisted `Origin` → 403; JSON-RPC batch array → 400;
+    - `initialize` → 200; exactly 3 tools listed;
+    - `get_config` returns the approved fictional config (`config_version fictional-test-1`, `profile_version fictional-profile-1`, `rubric_version 1.0`);
+    - `lookup_job`: not found before the import, found afterwards (stage `New`, no description, notes or salary returned); an extra `owner` argument is refused;
+    - `samples/batch_mock_001.json` as shipped (`profile_version mock-profile`) is refused: wrong version;
+    - the same jobs with the approved versions (`run_id live-accept-2026-12-11-001`): `partial`, 17 accepted (17 new), 1 duplicate, 1 rejected (job 19, bad URL, intended), 1 quarantined; `verification.evidence_verified: false`; one internal stale-base retry (`ingest_batch:stale`), then success;
+    - two replays return `replayed: true` and write no table row;
+    - same `run_id` with different content → `failed`, "run_id already used for a different batch", nothing accepted; it adds only an `ingestion_audit` row (`run_id_conflict`), as designed.
+    - Latencies: 0.14 s (initialize) to 1.8 s (ingest); every call is logged in `connector_calls`.
+  - **Data integrity:** the post-test backup `…-20261211-161804.json` (verified) is per-table SHA-256 identical to the pre-deploy backup: the real owner's rows are unchanged. Test owner B's counts did not change during the tests.
+  - **Observed, not a defect:** responses come as one SSE event (`text/event-stream`) even though the handler is set to `responseMode: "json"` when the client accepts both. Both forms are valid Streamable HTTP. Watch for it in step 9.
+  - **Owner actions:** delete `supabase\.env.connector` (holds the DB key, now stored as a function secret; Claude Code's delete was blocked by its permission policy). The connector token stays in the git-ignored `supabase\.env.connector-token` for step 9. Recommended: copy it into a password manager, then keep or remove the file.
+  - **Next:** step 9 (create the Cowork custom connector), then steps 10–11. Each needs approval. Not cloud-ready until the computer-off test passes.
 
 This document records what was built and how it was tested. It also gives the exact steps to deploy it, the costs, how to undo it, and the mandatory computer-off acceptance test. `docs/COWORK_INTEGRATION_PLAN.md` explains why it was built this way.
 

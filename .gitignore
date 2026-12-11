@@ -25,3 +25,6 @@ Thumbs.db
 
 # Supabase data backups (personal data; never commit)
 backups/
+
+# Supabase CLI local cache (project ref, CLI version)
+supabase/.temp/

@@ -319,7 +319,7 @@ Everything below was built and tested **locally**. Nothing was deployed, no migr
 - Read-only backups with verification, and a restore generator.
 - Fictional sample data only.
 
-**Built and tested locally, NOT deployed** (each needs the owner's approval; see `docs/DEPLOYMENT_CHECKPOINT.md`):
+**Built and tested locally; on the dev project since 2026-12-11** (migrations 5–7 applied, `ci-connector` deployed and live-tested with a fictional test owner only). **Not yet done:** the Cowork connector, the real owner's profile, the schedule, and the computer-off acceptance test. Each needs the owner's approval; see `docs/DEPLOYMENT_CHECKPOINT.md`.
 - **TypeScript engine** (`supabase/functions/_shared/engine/`). It matches the Python engine on 100% of the shared conformance cases, including exact stored text.
 - **Restricted MCP connector** `ci-connector`, with three tools: `get_config`, `lookup_job` and `ingest_batch`. It has:
   - token authentication with rotation;
