@@ -1,0 +1,526 @@
+{
+  "schema_version": "1.1",
+  "run_id": "cowork-accept-2026-12-11-001",
+  "profile_version": "fictional-profile-1",
+  "rubric_version": "1.0",
+  "started_at": "2026-12-10T11:00:00Z",
+  "finished_at": "2026-12-10T11:25:00Z",
+  "jobs": [
+    {
+      "title": "Head of SEO",
+      "company": "Northwind Analytics",
+      "recruiter": null,
+      "original_url": "https://careers.example.com/northwind/head-of-seo",
+      "ats_id": null,
+      "sources": [
+        {
+          "name": "Example ATS Search",
+          "type": "ats",
+          "url": "https://boards.example.com/northwind"
+        }
+      ],
+      "published_date": "2026-12-08",
+      "discovered_at": "2026-12-10T11:00:00Z",
+      "availability": "active",
+      "availability_evidence": "Apply button live.",
+      "location": "Remote — Americas",
+      "employment_type": "full-time",
+      "seniority": null,
+      "area": "SEO",
+      "description": "Fictional mock posting.",
+      "required_languages": [
+        "en"
+      ],
+      "gates": {
+        "geography": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        },
+        "language": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        },
+        "authorization": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        },
+        "attendance": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        },
+        "mandatory_qualifications": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        }
+      },
+      "scores": {
+        "experience": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "hard_skills": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "responsibilities": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "seniority": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "tools": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "education": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        }
+      },
+      "overall_score": 95.0,
+      "gaps": [],
+      "salary": {
+        "kind": "disclosed",
+        "currency": "USD",
+        "period": "month",
+        "minimum": 5000,
+        "maximum": 7000,
+        "weekly_hours": null,
+        "monthly_usd_min": null,
+        "monthly_usd_max": null,
+        "compensation_basis": "base",
+        "target_assessment": "unknown",
+        "confidence": "high",
+        "source_url": null,
+        "evidence": "Range stated in posting.",
+        "fx_rate_source": null,
+        "recommended_monthly_usd": null
+      },
+      "decision": "qualified",
+      "rationale": "Mock rationale.",
+      "evaluated_at": "2026-12-10T11:05:00Z",
+      "employer_region": "us",
+      "remote_scope": {
+        "type": "worldwide",
+        "countries": []
+      },
+      "employer_hq_country": "US",
+      "engagement_type": "contractor"
+    },
+    {
+      "title": "Head of Content Strategy",
+      "company": "Lumen Orbit Ltd",
+      "recruiter": null,
+      "original_url": "https://jobs.example.com/lumen-orbit/lo-77821?lever-source=board",
+      "ats_id": "lo-77821",
+      "sources": [
+        {
+          "name": "Example Board",
+          "type": "board",
+          "url": "https://board.example.org/jobs/1007"
+        }
+      ],
+      "published_date": "2026-12-08",
+      "discovered_at": "2026-12-10T11:00:00Z",
+      "availability": "active",
+      "availability_evidence": "Apply button live.",
+      "location": "Remote — Americas",
+      "employment_type": "full-time",
+      "seniority": null,
+      "area": "SEO",
+      "description": "Fictional mock posting.",
+      "required_languages": [
+        "en"
+      ],
+      "gates": {
+        "geography": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        },
+        "language": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        },
+        "authorization": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        },
+        "attendance": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        },
+        "mandatory_qualifications": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        }
+      },
+      "scores": {
+        "experience": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "hard_skills": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "responsibilities": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "seniority": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "tools": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "education": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        }
+      },
+      "overall_score": 95.0,
+      "gaps": [],
+      "salary": {
+        "kind": "disclosed",
+        "currency": "USD",
+        "period": "year",
+        "minimum": 70000,
+        "maximum": 90000,
+        "weekly_hours": null,
+        "monthly_usd_min": null,
+        "monthly_usd_max": null,
+        "compensation_basis": "base",
+        "target_assessment": "unknown",
+        "confidence": "high",
+        "source_url": null,
+        "evidence": "Range stated in posting.",
+        "fx_rate_source": null,
+        "recommended_monthly_usd": null
+      },
+      "decision": "qualified",
+      "rationale": "Salary now disclosed on the employer page (mock).",
+      "evaluated_at": "2026-12-10T11:06:00Z",
+      "employer_region": "uk",
+      "remote_scope": {
+        "type": "worldwide",
+        "countries": []
+      },
+      "ats_provider": "lever"
+    },
+    {
+      "title": "AEO/GEO Strategy Lead",
+      "company": "Harbor Lane",
+      "recruiter": null,
+      "original_url": "https://jobs.example.com/harbor-lane/1013",
+      "ats_id": null,
+      "sources": [
+        {
+          "name": "Example Board",
+          "type": "board",
+          "url": "https://board.example.org/jobs/1013"
+        }
+      ],
+      "published_date": "2026-12-08",
+      "discovered_at": "2026-12-10T11:00:00Z",
+      "availability": "unknown",
+      "availability_evidence": null,
+      "location": "Remote — Americas",
+      "employment_type": "full-time",
+      "seniority": null,
+      "area": "GEO",
+      "description": "Fictional mock posting.",
+      "required_languages": [
+        "en"
+      ],
+      "gates": {
+        "geography": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        },
+        "language": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        },
+        "authorization": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        },
+        "attendance": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        },
+        "mandatory_qualifications": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        }
+      },
+      "scores": {
+        "experience": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "hard_skills": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "responsibilities": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "seniority": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "tools": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "education": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        }
+      },
+      "overall_score": 95.0,
+      "gaps": [],
+      "salary": {
+        "kind": "disclosed",
+        "currency": "USD",
+        "period": "month",
+        "minimum": 4000,
+        "maximum": 6000,
+        "weekly_hours": null,
+        "monthly_usd_min": null,
+        "monthly_usd_max": null,
+        "compensation_basis": "base",
+        "target_assessment": "unknown",
+        "confidence": "high",
+        "source_url": null,
+        "evidence": "Range stated in posting.",
+        "fx_rate_source": null,
+        "recommended_monthly_usd": null
+      },
+      "decision": "review",
+      "rationale": "Mock rationale.",
+      "evaluated_at": "2026-12-10T11:07:00Z",
+      "employer_region": "eu",
+      "remote_scope": {
+        "type": "worldwide",
+        "countries": []
+      }
+    },
+    {
+      "title": "Head of AI Search",
+      "company": "Vireo Labs",
+      "recruiter": null,
+      "original_url": "https://jobs.example.com/vireo-labs/1021",
+      "ats_id": null,
+      "sources": [
+        {
+          "name": "Example Board",
+          "type": "board",
+          "url": "https://board.example.org/jobs/1021"
+        }
+      ],
+      "published_date": "2026-12-10",
+      "discovered_at": "2026-12-10T11:00:00Z",
+      "availability": "active",
+      "availability_evidence": "Apply button live.",
+      "location": "Remote — Americas",
+      "employment_type": "full-time",
+      "seniority": "Head",
+      "area": "AI Search",
+      "description": "Fictional mock posting.",
+      "required_languages": [
+        "en"
+      ],
+      "gates": {
+        "geography": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        },
+        "language": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        },
+        "authorization": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        },
+        "attendance": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        },
+        "mandatory_qualifications": {
+          "status": "pass",
+          "evidence": "Posting text confirms this.",
+          "source_url": null
+        }
+      },
+      "scores": {
+        "experience": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "hard_skills": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "responsibilities": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "seniority": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "tools": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        },
+        "education": {
+          "score": 95,
+          "evidence": [
+            "Mock evidence reference."
+          ],
+          "explanation": "Mock explanation."
+        }
+      },
+      "overall_score": 95.0,
+      "gaps": [],
+      "salary": {
+        "kind": "disclosed",
+        "currency": "USD",
+        "period": "month",
+        "minimum": 4000,
+        "maximum": 6000,
+        "weekly_hours": null,
+        "monthly_usd_min": null,
+        "monthly_usd_max": null,
+        "compensation_basis": "base",
+        "target_assessment": "unknown",
+        "confidence": "high",
+        "source_url": null,
+        "evidence": "Range stated in posting.",
+        "fx_rate_source": null,
+        "recommended_monthly_usd": null
+      },
+      "decision": "qualified",
+      "rationale": "Mock rationale.",
+      "evaluated_at": "2026-12-10T11:08:00Z",
+      "employer_region": "eu",
+      "remote_scope": {
+        "type": "americas",
+        "countries": []
+      },
+      "employer_hq_country": "NL"
+    }
+  ],
+  "discovered_count": 12,
+  "source_checks": [
+    {
+      "name": "Example Remote Board",
+      "url": "https://board.example.org/",
+      "status": "success",
+      "note": null
+    },
+    {
+      "name": "Example ATS Search",
+      "url": "https://boards.example.com/",
+      "status": "success",
+      "note": null
+    }
+  ],
+  "errors": []
+}
