@@ -20,6 +20,13 @@ Status, 2026-12-11: **built and tested locally. Nothing is deployed.** No migrat
   - Negative control: `privilege_test.sql` fails without migration 7. Rollback: down restores table and schema ACLs and function modes exactly; up again gives the same state.
   - `ingest_test.sql` I0 now accepts either privilege model (direct grants, or the definer import function); its over-privilege check is unchanged.
   - **Next:** owner applies migration 7 (`supabase/APPLY.md` section 12), then the Edge Function deployment. Both need approval.
+- **2026-12-11, migration 7 pre-apply readiness (owner approved; read-only):**
+  - `main` published at the migration 7 commit (project ref redacted; `private-history` not pushed).
+  - Fresh backup `supabase-<project-ref>-20261211-135941.json` written and verified; per-table SHA-256 identical to the 13:45 backup for all 10 tables.
+  - Live counts unchanged from the baseline above (8/53/11/78/12/61/53/55/4/12).
+  - Migrations 5 and 6 active: all 6 connector functions, `ingest_apply` and `connector_calls` exposed.
+  - Migration 7 not applied: a `service_role` update matching no row was still accepted (no data changed).
+  - **Next:** owner runs `supabase/APPLY.md` section 12 in the SQL Editor.
 
 This document records what was built and how it was tested. It also gives the exact steps to deploy it, the costs, how to undo it, and the mandatory computer-off acceptance test. `docs/COWORK_INTEGRATION_PLAN.md` explains why it was built this way.
 
